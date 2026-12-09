@@ -1,0 +1,6 @@
+{
+  "name": "EADS — Emergency Ambulance Dispatch System",
+  "description": "Minimalist digital platform for emergency intake, triage protocol support, ambulance dispatch, live GPS fleet tracking, and health facility coordination.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
