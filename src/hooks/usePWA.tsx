@@ -93,7 +93,7 @@ export const PWAInstallButton: React.FC<{ className?: string }> = ({ className =
       <button
         type="button"
         onClick={install}
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${className}`}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-100 bg-slate-100/80 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${className}`}
       >
         <Download className="w-3.5 h-3.5" />
         <span>Save App</span>
@@ -107,7 +107,7 @@ export const PWAInstallButton: React.FC<{ className?: string }> = ({ className =
         <button
           type="button"
           onClick={() => setShowIOSGuide(true)}
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md whitespace-nowrap shrink-0 cursor-pointer ${className}`}
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100/80 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md whitespace-nowrap shrink-0 cursor-pointer ${className}`}
         >
           <Download className="w-3.5 h-3.5" />
           <span>Save to Home</span>
@@ -115,7 +115,7 @@ export const PWAInstallButton: React.FC<{ className?: string }> = ({ className =
 
         {showIOSGuide && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-            <div className="w-full max-w-sm rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
+            <div className="w-full max-w-sm rounded-lg border border-slate-200/80 dark:border-white/[0.07] bg-white dark:bg-slate-900/80 shadow-card p-5 space-y-3">
               <h3 className="text-sm font-display font-semibold text-slate-900 dark:text-slate-100">
                 Save to iPhone / iPad Home Screen
               </h3>
@@ -129,7 +129,7 @@ export const PWAInstallButton: React.FC<{ className?: string }> = ({ className =
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="w-full py-2 text-xs font-medium text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded-md cursor-pointer"
+                className="w-full py-2 text-xs font-medium text-white bg-gradient-to-br from-brand-700 to-brand-600 shadow-sm shadow-brand-950/20 rounded-md cursor-pointer"
               >
                 Got it
               </button>

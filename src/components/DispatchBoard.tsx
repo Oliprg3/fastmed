@@ -279,89 +279,163 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
 
   return (
     <div className="space-y-5">
-      {/* Simple 4-Number Overview */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
-        <div className="px-5 py-4">
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Active Calls
-          </div>
-          <div className="mt-1 flex items-baseline justify-between">
-            <span className="text-2xl font-display font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
-              {activeIncidents.length}
+      {/* Live operations overview */}
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-float dark:border-white/[0.07] dark:bg-slate-900/80 sm:p-5">
+          <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-brand-500/10 blur-2xl" />
+          <div className="relative flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <div className="text-[11px] font-semibold uppercase leading-[1.35] tracking-[0.12em] text-slate-400 dark:text-slate-500">
+                Active calls
+              </div>
+              <div className="mt-2 font-display text-3xl font-bold leading-none tracking-tight text-slate-900 tabular-nums dark:text-white">
+                {activeIncidents.length}
+              </div>
+            </div>
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100 dark:bg-brand-400/10 dark:text-brand-300 dark:ring-brand-400/15">
+              <Zap className="h-4 w-4" />
             </span>
-            <span className="text-xs text-red-700 dark:text-red-400 font-medium tabular-nums">
-              {activeIncidents.filter((i) => i.triage.priority === 'P1').length} high urgency
-            </span>
           </div>
-        </div>
-
-        <div className="px-5 py-4">
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Waiting for Ambulance
-          </div>
-          <div className="mt-1 flex items-baseline justify-between">
+          <div
+            className={`relative mt-3 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-medium ${
+              activeIncidents.filter((i) => i.triage.priority === 'P1').length > 0
+                ? 'bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300'
+                : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300'
+            }`}
+          >
             <span
-              className={`text-2xl font-display font-semibold tabular-nums ${
-                waitingCount > 0
-                  ? 'text-red-700 dark:text-red-400'
-                  : 'text-slate-900 dark:text-slate-100'
+              className={`h-1.5 w-1.5 rounded-full ${
+                activeIncidents.filter((i) => i.triage.priority === 'P1').length > 0
+                  ? 'bg-red-500'
+                  : 'bg-emerald-500'
               }`}
-            >
-              {waitingCount}
-            </span>
-            <span className="text-xs text-slate-500 dark:text-slate-400">Need assignment</span>
+            />
+            {activeIncidents.filter((i) => i.triage.priority === 'P1').length} high urgency
           </div>
         </div>
 
-        <div className="px-5 py-4">
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Available Ambulances
-          </div>
-          <div className="mt-1 flex items-baseline justify-between">
-            <span className="text-2xl font-display font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
-              {readyAmbulancesCount}
+        <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-float dark:border-white/[0.07] dark:bg-slate-900/80 sm:p-5">
+          <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-amber-500/10 blur-2xl" />
+          <div className="relative flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <div className="text-[11px] font-semibold uppercase leading-[1.35] tracking-[0.12em] text-slate-400 dark:text-slate-500">
+                Waiting for ambulance
+              </div>
+              <div
+                className={`mt-2 font-display text-3xl font-bold leading-none tracking-tight tabular-nums ${
+                  waitingCount > 0
+                    ? 'text-amber-700 dark:text-amber-400'
+                    : 'text-slate-900 dark:text-white'
+                }`}
+              >
+                {waitingCount}
+              </div>
+            </div>
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-50 text-amber-700 ring-1 ring-amber-100 dark:bg-amber-400/10 dark:text-amber-300 dark:ring-amber-400/15">
+              <Clock className="h-4 w-4" />
             </span>
-            <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-              of {units.length} total
-            </span>
           </div>
-        </div>
-
-        <div className="px-5 py-4">
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Missing Info
-          </div>
-          <div className="mt-1 flex items-baseline justify-between">
+          <div
+            className={`relative mt-3 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-medium ${
+              waitingCount > 0
+                ? 'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300'
+                : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300'
+            }`}
+          >
             <span
-              className={`text-2xl font-display font-semibold tabular-nums ${
-                missingInfoCount > 0
-                  ? 'text-amber-700 dark:text-amber-400'
-                  : 'text-slate-900 dark:text-slate-100'
+              className={`h-1.5 w-1.5 rounded-full ${
+                waitingCount > 0 ? 'bg-amber-500' : 'bg-emerald-500'
               }`}
-            >
-              {missingInfoCount}
+            />
+            {waitingCount > 0 ? 'Need assignment' : 'All calls assigned'}
+          </div>
+        </div>
+
+        <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-float dark:border-white/[0.07] dark:bg-slate-900/80 sm:p-5">
+          <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-emerald-500/10 blur-2xl" />
+          <div className="relative flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <div className="text-[11px] font-semibold uppercase leading-[1.35] tracking-[0.12em] text-slate-400 dark:text-slate-500">
+                Available ambulances
+              </div>
+              <div className="mt-2 font-display text-3xl font-bold leading-none tracking-tight text-emerald-700 tabular-nums dark:text-emerald-400">
+                {readyAmbulancesCount}
+              </div>
+            </div>
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/15">
+              <Truck className="h-4 w-4" />
             </span>
-            <span className="text-xs text-slate-500 dark:text-slate-400">Calls to check</span>
+          </div>
+          <div className="relative mt-3 inline-flex items-center gap-1.5 rounded-full bg-slate-100/80 px-2 py-1 text-[11px] font-medium text-slate-600 dark:bg-white/[0.06] dark:text-slate-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            of {units.length} total units
+          </div>
+        </div>
+
+        <div className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-float dark:border-white/[0.07] dark:bg-slate-900/80 sm:p-5">
+          <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-sky-500/10 blur-2xl" />
+          <div className="relative flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <div className="text-[11px] font-semibold uppercase leading-[1.35] tracking-[0.12em] text-slate-400 dark:text-slate-500">
+                Missing details
+              </div>
+              <div
+                className={`mt-2 font-display text-3xl font-bold leading-none tracking-tight tabular-nums ${
+                  missingInfoCount > 0
+                    ? 'text-amber-700 dark:text-amber-400'
+                    : 'text-slate-900 dark:text-white'
+                }`}
+              >
+                {missingInfoCount}
+              </div>
+            </div>
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sky-50 text-sky-700 ring-1 ring-sky-100 dark:bg-sky-400/10 dark:text-sky-300 dark:ring-sky-400/15">
+              <AlertTriangle className="h-4 w-4" />
+            </span>
+          </div>
+          <div
+            className={`relative mt-3 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-medium ${
+              missingInfoCount > 0
+                ? 'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300'
+                : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300'
+            }`}
+          >
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                missingInfoCount > 0 ? 'bg-amber-500' : 'bg-emerald-500'
+              }`}
+            />
+            {missingInfoCount > 0 ? 'Calls to check' : 'All details complete'}
           </div>
         </div>
       </div>
 
       {/* Friendly Quick-Start Guide when system is fresh/empty */}
       {incidents.length === 0 && (units.length === 0 || facilities.length === 0) && (
-        <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg p-6">
-          <h2 className="text-base font-display font-semibold text-slate-900 dark:text-slate-100">
-            Get started in 3 quick steps
-          </h2>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Set up your ambulances and hospitals once, then log and track real emergency calls as they come in.
-          </p>
-          <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 border border-slate-200 dark:border-slate-800 rounded-md flex flex-col justify-between">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-card dark:border-white/[0.07] dark:bg-slate-900/80">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="text-base font-display font-semibold text-slate-900 dark:text-white">
+                Get started in 3 quick steps
+              </h2>
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                Set up your ambulances and hospitals once, then log and track real emergency calls as they come in.
+              </p>
+            </div>
+            <span className="rounded-full bg-brand-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-700 ring-1 ring-brand-100 dark:bg-brand-400/10 dark:text-brand-300 dark:ring-brand-400/15">
+              Setup checklist
+            </span>
+          </div>
+          <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-3">
+            <div className="flex flex-col justify-between rounded-xl border border-slate-200/70 bg-slate-50/60 p-4 dark:border-white/[0.06] dark:bg-white/[0.03]">
               <div>
-                <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
-                  1. Add an Ambulance
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand-600 font-mono text-[12px] font-semibold text-white shadow-sm">
+                  1
+                </span>
+                <div className="mt-3 text-xs font-semibold text-slate-900 dark:text-white">
+                  Add an ambulance
                 </div>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                   {units.length > 0
                     ? `${units.length} ambulance(s) added.`
                     : 'Enter vehicle name, care level, and crew members.'}
@@ -370,18 +444,21 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
               <button
                 type="button"
                 onClick={onOpenFleet}
-                className="mt-3 px-3 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded self-start cursor-pointer"
+                className="mt-3 self-start rounded-lg border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-xs hover:border-brand-300 hover:text-brand-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:text-brand-300 cursor-pointer"
               >
-                {units.length > 0 ? 'Manage Ambulances' : 'Add Ambulance'}
+                {units.length > 0 ? 'Manage ambulances' : 'Add ambulance'}
               </button>
             </div>
 
-            <div className="p-4 border border-slate-200 dark:border-slate-800 rounded-md flex flex-col justify-between">
+            <div className="flex flex-col justify-between rounded-xl border border-slate-200/70 bg-slate-50/60 p-4 dark:border-white/[0.06] dark:bg-white/[0.03]">
               <div>
-                <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
-                  2. Add a Hospital
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand-600 font-mono text-[12px] font-semibold text-white shadow-sm">
+                  2
+                </span>
+                <div className="mt-3 text-xs font-semibold text-slate-900 dark:text-white">
+                  Add a hospital
                 </div>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                   {facilities.length > 0
                     ? `${facilities.length} hospital(s) added.`
                     : 'Add nearby hospitals or clinics where patients are taken.'}
@@ -390,27 +467,30 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
               <button
                 type="button"
                 onClick={onOpenFleet}
-                className="mt-3 px-3 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded self-start cursor-pointer"
+                className="mt-3 self-start rounded-lg border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-xs hover:border-brand-300 hover:text-brand-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:text-brand-300 cursor-pointer"
               >
-                {facilities.length > 0 ? 'Manage Hospitals' : 'Add Hospital'}
+                {facilities.length > 0 ? 'Manage hospitals' : 'Add hospital'}
               </button>
             </div>
 
-            <div className="p-4 border border-slate-200 dark:border-slate-800 rounded-md flex flex-col justify-between">
+            <div className="flex flex-col justify-between rounded-xl border border-brand-200/70 bg-brand-50/60 p-4 dark:border-brand-500/20 dark:bg-brand-400/[0.06]">
               <div>
-                <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
-                  3. Log an Emergency Call
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand-600 font-mono text-[12px] font-semibold text-white shadow-sm">
+                  3
+                </span>
+                <div className="mt-3 text-xs font-semibold text-slate-900 dark:text-white">
+                  Log an emergency call
                 </div>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                   Record what happened, where they are, and send the nearest ambulance.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onOpenIntake}
-                className="mt-3 px-3 py-1.5 text-xs font-medium text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded hover:bg-slate-800 dark:hover:bg-white self-start cursor-pointer"
+                className="mt-3 self-start rounded-lg bg-gradient-to-br from-brand-700 to-brand-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm shadow-brand-950/20 hover:from-brand-600 hover:to-brand-500 cursor-pointer"
               >
-                New Emergency Call
+                New emergency call
               </button>
             </div>
           </div>
@@ -419,7 +499,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
 
       {/* Filter Bar & Optional Map Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-1 p-1 bg-slate-200/70 dark:bg-slate-800/80 rounded-lg overflow-x-auto">
+        <div className="flex items-center gap-1 overflow-x-auto rounded-xl border border-slate-200/70 bg-slate-100/70 p-1 dark:border-white/[0.06] dark:bg-white/[0.04]">
           {(
             [
               { key: 'active', label: `Active (${activeIncidents.length})` },
@@ -435,10 +515,10 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
               key={tab.key}
               type="button"
               onClick={() => setFilterMode(tab.key)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-medium transition-all cursor-pointer sm:px-3 sm:text-xs ${
                 filterMode === tab.key
-                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                  ? 'bg-white text-brand-700 shadow-sm ring-1 ring-slate-200/60 dark:bg-white/10 dark:text-brand-300 dark:ring-white/10'
+                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
               }`}
             >
               {tab.label}
@@ -449,10 +529,10 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
         <button
           type="button"
           onClick={() => setShowMap((v) => !v)}
-          className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-slate-200/80 bg-white px-3 py-2 text-xs font-medium text-slate-700 shadow-xs transition-colors hover:border-brand-300 hover:text-brand-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-brand-500/40 dark:hover:text-brand-300 cursor-pointer"
         >
-          <MapIcon className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
-          {showMap ? 'Hide Map' : 'Show Map'}
+          <MapIcon className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
+          {showMap ? 'Hide map' : 'Show map'}
         </button>
       </div>
 
@@ -484,12 +564,22 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
       {/* Main Split View */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
         {/* Left: Call List */}
-        <div className="xl:col-span-7 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-            <h2 className="text-sm font-display font-semibold text-slate-900 dark:text-slate-100">
-              Emergency Calls
-            </h2>
-            <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+        <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card dark:border-white/[0.07] dark:bg-slate-900/80 xl:col-span-7">
+          <div className="flex items-center justify-between gap-3 border-b border-slate-200/70 px-4 py-3.5 dark:border-white/[0.06]">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100 dark:bg-brand-400/10 dark:text-brand-300 dark:ring-brand-400/15">
+                <BellRing className="h-4 w-4" />
+              </span>
+              <div className="min-w-0">
+                <h2 className="truncate text-sm font-display font-semibold text-slate-900 dark:text-white">
+                  Emergency calls
+                </h2>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  Sorted by urgency, then most recent
+                </p>
+              </div>
+            </div>
+            <span className="shrink-0 rounded-full bg-slate-100/80 px-2.5 py-1 font-mono text-[11px] text-slate-500 tabular-nums dark:bg-white/[0.06] dark:text-slate-300">
               {filteredIncidents.length} shown
             </span>
           </div>
@@ -504,23 +594,23 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
               <button
                 type="button"
                 onClick={onOpenIntake}
-                className="px-4 py-2 text-xs font-medium text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded-md hover:bg-slate-800 dark:hover:bg-white transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-medium text-white bg-gradient-to-br from-brand-700 to-brand-600 shadow-sm shadow-brand-950/20 rounded-md hover:from-brand-600 hover:to-brand-500 transition-colors cursor-pointer"
               >
                 Log New Emergency Call
               </button>
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+              <table className="w-full min-w-[680px] text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  <tr className="border-b border-slate-200/70 dark:border-white/[0.06] bg-slate-50/80 dark:bg-white/[0.02] text-[12px] font-semibold uppercase tracking-[0.08em] text-slate-400 dark:text-slate-500">
                     <th className="py-2.5 px-4">Call # & Urgency</th>
                     <th className="py-2.5 px-3">Emergency & Address</th>
                     <th className="py-2.5 px-3">Ambulance & Hospital</th>
                     <th className="py-2.5 px-4 text-right">Status & Time</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
                   {filteredIncidents.map((inc) => {
                     const isSelected = selectedIncident?.id === inc.id;
                     const unit = inc.assignedUnitId
@@ -547,8 +637,8 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                         }}
                         className={`cursor-pointer transition-colors ${
                           isSelected
-                            ? 'bg-slate-100/90 dark:bg-slate-800/80'
-                            : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                            ? 'bg-brand-50/70 shadow-[inset_3px_0_0_0_var(--color-brand-500)] dark:bg-brand-400/[0.07]'
+                            : 'hover:bg-slate-50/80 dark:hover:bg-white/[0.03]'
                         }`}
                       >
                         <td className="py-3 px-4 align-top whitespace-nowrap">
@@ -591,7 +681,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                           {flags.length > 0 &&
                             inc.status !== 'Closed' &&
                             inc.status !== 'Cancelled' && (
-                              <div className="mt-1 inline-flex items-center gap-1 text-[11px] text-amber-700 dark:text-amber-400 font-medium">
+                              <div className="mt-1 inline-flex items-center gap-1 text-[12px] text-amber-700 dark:text-amber-400 font-medium">
                                 <AlertTriangle className="w-3 h-3 shrink-0" />
                                 <span>{flags.length} details missing</span>
                               </div>
@@ -620,7 +710,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                           <div className={getStatusTextClass(inc.status)}>
                             {getStatusLabel(inc.status)}
                           </div>
-                          <div className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                          <div className="mt-0.5 font-mono text-[12px] text-slate-500 dark:text-slate-400 tabular-nums">
                             {formatElapsed(inc.createdAt, nowMs)}
                           </div>
                         </td>
@@ -634,10 +724,16 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
         </div>
 
         {/* Right: Simple Call Action Panel */}
-        <div className="xl:col-span-5 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg overflow-hidden">
+        <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card dark:border-white/[0.07] dark:bg-slate-900/80 xl:col-span-5">
           {!selectedIncident ? (
-            <div className="p-8 text-center text-xs text-slate-500 dark:text-slate-400">
-              Click any call on the left to assign an ambulance, update its status, or view notes.
+            <div className="flex flex-col items-center gap-2 p-10 text-center">
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-slate-100 text-slate-400 dark:bg-white/[0.06] dark:text-slate-500">
+                <BellRing className="h-5 w-5" />
+              </span>
+              <p className="text-sm font-medium text-slate-700 dark:text-slate-200">No call selected</p>
+              <p className="max-w-xs text-xs text-slate-500 dark:text-slate-400">
+                Pick any call from the queue to assign an ambulance, update its status, or review notes.
+              </p>
             </div>
           ) : (
             <motion.div
@@ -646,7 +742,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
               animate={{ opacity: 1 }}
               transition={{ duration: 0.16 }}
             >
-              <div className="p-5 border-b border-slate-200 dark:border-slate-800">
+              <div className="p-5 border-b border-slate-200/70 dark:border-white/[0.06]">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
@@ -717,7 +813,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                       </div>
                     )}
                     {selectedIncident.location.coords ? (
-                      <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px]">
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-[12px]">
                         <span className="inline-flex items-center gap-1 font-mono text-emerald-700 dark:text-emerald-400 tabular-nums">
                           <MapPin className="w-3 h-3 shrink-0" />
                           {formatGpsCoords(selectedIncident.location.coords)}
@@ -733,7 +829,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                         </a>
                       </div>
                     ) : (
-                      <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-amber-700 dark:text-amber-400">
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-[12px] text-amber-700 dark:text-amber-400">
                         <span>No GPS pin yet</span>
                         <button
                           type="button"
@@ -748,7 +844,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 px-3 overflow-x-auto">
+              <div className="flex items-center border-b border-slate-200/70 dark:border-white/[0.06] bg-slate-50/80 dark:bg-white/[0.02] px-3 overflow-x-auto">
                 {(
                   [
                     { key: 'dispatch', label: 'Assign & Track' },
@@ -766,10 +862,10 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                     key={t.key}
                     type="button"
                     onClick={() => setInspectorTab(t.key)}
-                    className={`px-3 py-2.5 text-xs font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`shrink-0 whitespace-nowrap border-b-2 px-3 py-2.5 text-xs font-medium transition-colors cursor-pointer ${
                       inspectorTab === t.key
-                        ? 'border-slate-900 dark:border-slate-100 text-slate-900 dark:text-slate-100'
-                        : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                        ? 'border-brand-600 text-brand-700 dark:border-brand-400 dark:text-brand-300'
+                        : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                     }`}
                   >
                     {t.label}
@@ -802,7 +898,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
 
                       {assignedUnit ? (
                         <div className="space-y-2">
-                          <div className="p-3 bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-md flex items-center justify-between gap-3">
+                          <div className="p-3 bg-slate-50/70 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.06] rounded-md flex items-center justify-between gap-3">
                             <div className="text-xs">
                               <div className="font-medium text-slate-900 dark:text-slate-100 flex items-center gap-2">
                                 <Truck className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
@@ -819,7 +915,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                               onClick={() =>
                                 setActionMode(actionMode === 'reassign' ? 'none' : 'reassign')
                               }
-                              className="px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                              className="px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                             >
                               <RefreshCw className="w-3 h-3 inline mr-1" />
                               Switch
@@ -827,7 +923,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                           </div>
 
                           {backupUnit && (
-                            <div className="px-3 py-2 bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-md flex items-center justify-between text-xs">
+                            <div className="px-3 py-2 bg-slate-50/70 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.06] rounded-md flex items-center justify-between text-xs">
                               <span>
                                 2nd Ambulance: <strong>{backupUnit.callsign}</strong> ({backupUnit.crew.leadParamedic})
                               </span>
@@ -849,7 +945,9 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                                 <div className="mt-0.5 text-blue-800 dark:text-blue-300">
                                   Ambulance: <strong>{autoDispatchPlan.unit.callsign}</strong> ({autoDispatchPlan.unitDistanceKm !== null ? `${autoDispatchPlan.unitDistanceKm} km` : 'stationed'} away)
                                   {autoDispatchPlan.facility && (
-                                    <> → Hospital: <strong>{autoDispatchPlan.facility.name}</strong> ({autoDispatchPlan.facilityDistanceKm} km)</>
+                                    <> → Hospital: <strong>{autoDispatchPlan.facility.name}</strong>
+                                      {autoDispatchPlan.facilityDistanceKm !== null ? ` (${autoDispatchPlan.facilityDistanceKm} km)` : ''}
+                                    </>
                                   )}
                                 </div>
                               </div>
@@ -871,13 +969,13 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                               <button
                                 type="button"
                                 onClick={onOpenFleet}
-                                className="px-2.5 py-1 text-xs font-medium bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded whitespace-nowrap cursor-pointer"
+                                className="px-2.5 py-1 text-xs font-medium bg-gradient-to-br from-brand-700 to-brand-600 text-white shadow-sm shadow-brand-950/20 rounded whitespace-nowrap cursor-pointer"
                               >
                                 Add Ambulance
                               </button>
                             </div>
                           ) : (
-                            <div className="divide-y divide-slate-200 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden">
+                            <div className="divide-y divide-slate-200/70 dark:divide-white/[0.06] border border-slate-200/70 dark:border-white/[0.06] rounded-md overflow-hidden">
                               {candidateUnits
                                 .slice(0, 4)
                                 .map(({ unit, distanceKm, etaMin, suitability }) => {
@@ -885,7 +983,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                                   return (
                                     <div
                                       key={unit.id}
-                                      className="px-3 py-2.5 flex items-center justify-between gap-3 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/50"
+                                      className="px-3 py-2.5 flex items-center justify-between gap-3 bg-white dark:bg-slate-900 hover:bg-slate-50/80 dark:hover:bg-white/[0.05]/50"
                                     >
                                       <div className="min-w-0 text-xs">
                                         <div className="flex items-center gap-2">
@@ -893,7 +991,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                                             {unit.callsign}
                                           </span>
                                           {isAutoNearest && (
-                                            <span className="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 rounded">
+                                            <span className="px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-200 rounded">
                                               Nearest
                                             </span>
                                           )}
@@ -921,7 +1019,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                                       <button
                                         type="button"
                                         onClick={() => onAssignUnit(selectedIncident.id, unit.id)}
-                                        className="px-3 py-1.5 text-xs font-medium text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded hover:bg-slate-800 dark:hover:bg-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                                        className="px-3 py-1.5 text-xs font-medium text-white bg-gradient-to-br from-brand-700 to-brand-600 shadow-sm shadow-brand-950/20 rounded hover:from-brand-600 hover:to-brand-500 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                                       >
                                         Send
                                       </button>
@@ -936,7 +1034,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                       {(actionMode === 'reassign' || actionMode === 'backup') && (
                         <form
                           onSubmit={submitAction}
-                          className="p-3 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/70 rounded-md space-y-2.5"
+                          className="p-3 border border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.05] rounded-md space-y-2.5"
                         >
                           <div className="text-xs font-medium text-slate-900 dark:text-slate-100">
                             {actionMode === 'reassign'
@@ -947,7 +1045,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                             value={pendingUnitId}
                             onChange={(e) => setPendingUnitId(e.target.value)}
                             required
-                            className="w-full px-2.5 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded"
+                            className="w-full px-2.5 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded"
                           >
                             <option value="">Choose an available ambulance...</option>
                             {candidateUnits.map(({ unit, distanceKm }) => (
@@ -964,7 +1062,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                               onChange={(e) => setActionReason(e.target.value)}
                               placeholder="Why are you switching ambulances?"
                               required
-                              className="w-full px-2.5 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded"
+                              className="w-full px-2.5 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded"
                             />
                           )}
                           <div className="flex items-center justify-end gap-2">
@@ -977,7 +1075,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                             </button>
                             <button
                               type="submit"
-                              className="px-3 py-1.5 text-xs font-medium text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded cursor-pointer"
+                              className="px-3 py-1.5 text-xs font-medium text-white bg-gradient-to-br from-brand-700 to-brand-600 shadow-sm shadow-brand-950/20 rounded cursor-pointer"
                             >
                               Confirm
                             </button>
@@ -986,7 +1084,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                       )}
 
                       {/* Hospital Selection */}
-                      <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+                      <div className="pt-2 border-t border-slate-200/70 dark:border-white/[0.06] space-y-2.5">
                         <div className="flex items-center justify-between">
                           <label className="block text-xs font-semibold text-slate-900 dark:text-slate-100">
                             Destination Hospital
@@ -997,16 +1095,16 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => onSetFacility(selectedIncident.id, autoDispatchPlan.facility!.id)}
-                                  className="text-[11px] font-medium text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                                  className="whitespace-nowrap text-[12px] font-medium text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
                                 >
-                                  Use Nearest: {autoDispatchPlan.facility.name} ({autoDispatchPlan.facilityDistanceKm} km)
+                                  Use nearest{autoDispatchPlan.facilityDistanceKm !== null ? ` · ${autoDispatchPlan.facilityDistanceKm} km` : ''}
                                 </button>
                               )}
                             {facilities.length === 0 && (
                               <button
                                 type="button"
                                 onClick={onOpenFleet}
-                                className="text-[11px] font-medium text-blue-700 dark:text-blue-400 hover:underline cursor-pointer"
+                                className="text-[12px] font-medium text-blue-700 dark:text-blue-400 hover:underline cursor-pointer"
                               >
                                 + Add Hospitals
                               </button>
@@ -1016,13 +1114,17 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                         <select
                           value={selectedIncident.destinationFacilityId ?? ''}
                           onChange={(e) => onSetFacility(selectedIncident.id, e.target.value)}
-                          className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-md"
+                          className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded-md"
                         >
                           <option value="">
                             {facilities.length === 0
                               ? 'No hospitals added yet'
                               : autoDispatchPlan?.facility
-                              ? `Auto: Nearest Hospital (${autoDispatchPlan.facility.name} · ${autoDispatchPlan.facilityDistanceKm} km)`
+                              ? `Auto: Nearest Hospital (${autoDispatchPlan.facility.name}${
+                                  autoDispatchPlan.facilityDistanceKm !== null
+                                    ? ` · ${autoDispatchPlan.facilityDistanceKm} km`
+                                    : ''
+                                })`
                               : 'Choose destination hospital...'}
                           </option>
                           {facilities.map((fac) => {
@@ -1046,7 +1148,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                         </select>
 
                         {selectedIncident.destinationFacilityId && (
-                          <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-md">
+                          <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-slate-50/70 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.06] rounded-md">
                             {selectedIncident.preArrivalAlert ? (
                               <div className="text-xs text-emerald-700 dark:text-emerald-400 font-medium flex items-center gap-1.5">
                                 <BellRing className="w-3.5 h-3.5" />
@@ -1064,7 +1166,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                                       e.target.value as PreArrivalNotification['teamType']
                                     )
                                   }
-                                  className="px-2 py-1 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded"
+                                  className="px-2 py-1 text-xs bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded"
                                 >
                                   <option value="General ED">General Emergency</option>
                                   <option value="Trauma">Trauma Care</option>
@@ -1077,7 +1179,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                                   onClick={() =>
                                     onSendHospitalPreAlert(selectedIncident.id, preAlertTeam)
                                   }
-                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded hover:bg-slate-100/80 dark:hover:bg-white/[0.06] cursor-pointer"
                                 >
                                   <BellRing className="w-3 h-3" />
                                   Notify Hospital
@@ -1089,14 +1191,14 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                       </div>
 
                       {/* Step-by-Step Status Buttons */}
-                      <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                      <div className="pt-2 border-t border-slate-200/70 dark:border-white/[0.06] flex flex-wrap items-center justify-between gap-2">
                         <div>
                           {nextStatus &&
                             (selectedIncident.assignedUnitId || nextStatus === 'Closed') && (
                               <button
                                 type="button"
                                 onClick={() => onAdvanceStatus(selectedIncident.id, nextStatus)}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded-md hover:bg-slate-800 dark:hover:bg-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-gradient-to-br from-brand-700 to-brand-600 shadow-sm shadow-brand-950/20 rounded-md hover:from-brand-600 hover:to-brand-500 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                               >
                                 {nextStatus === 'Closed' ? (
                                   <CheckCircle2 className="w-3.5 h-3.5" />
@@ -1143,7 +1245,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                       {(actionMode === 'escalate' || actionMode === 'cancel') && (
                         <form
                           onSubmit={submitAction}
-                          className="p-3 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/70 rounded-md space-y-2"
+                          className="p-3 border border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-white/[0.05] rounded-md space-y-2"
                         >
                           <div className="text-xs font-medium text-slate-900 dark:text-slate-100">
                             {actionMode === 'escalate'
@@ -1156,7 +1258,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                             onChange={(e) => setActionReason(e.target.value)}
                             placeholder="Write a brief reason..."
                             required
-                            className="w-full px-2.5 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded"
+                            className="w-full px-2.5 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded"
                           />
                           <div className="flex items-center justify-end gap-2">
                             <button
@@ -1237,7 +1339,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                     {(selectedIncident.triage.vitals.bp ||
                       selectedIncident.triage.vitals.hr ||
                       selectedIncident.triage.vitals.spo2) && (
-                      <div className="font-mono text-[11px] pt-1 text-slate-700 dark:text-slate-300">
+                      <div className="font-mono text-[12px] pt-1 text-slate-700 dark:text-slate-300">
                         Vitals: BP {selectedIncident.triage.vitals.bp || '--'} · HR{' '}
                         {selectedIncident.triage.vitals.hr || '--'} · Oxygen{' '}
                         {selectedIncident.triage.vitals.spo2 || '--'}
@@ -1283,7 +1385,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                               onChange={(e) =>
                                 setNoteDirection(e.target.value as 'outbound' | 'inbound')
                               }
-                              className="px-2 py-1.5 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                              className="px-2 py-1.5 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                             >
                               <option value="outbound">Message to Patient / Crew</option>
                               <option value="inbound">Update from Crew</option>
@@ -1293,11 +1395,11 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                               value={noteInput}
                               onChange={(e) => setNoteInput(e.target.value)}
                               placeholder="Type message or update..."
-                              className="flex-1 px-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-md"
+                              className="flex-1 px-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded-md"
                             />
                             <button
                               type="submit"
-                              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded-md cursor-pointer"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-white bg-gradient-to-br from-brand-700 to-brand-600 shadow-sm shadow-brand-950/20 rounded-md cursor-pointer"
                             >
                               <Send className="w-3 h-3" />
                               Add
@@ -1308,13 +1410,13 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                   </div>
 
                   {/* Combined Timeline */}
-                  <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2.5 max-h-64 overflow-y-auto">
+                  <div className="pt-2 border-t border-slate-200/70 dark:border-white/[0.06] space-y-2.5 max-h-64 overflow-y-auto">
                     {[...selectedIncident.auditTrail].reverse().map((entry) => (
                       <div
                         key={entry.id}
                         className="text-xs border-b border-slate-100 dark:border-slate-800 pb-2 last:border-b-0"
                       >
-                        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                        <div className="flex items-center justify-between gap-2 text-[12px] text-slate-500 dark:text-slate-400">
                           <span className="font-medium text-slate-700 dark:text-slate-300">
                             {entry.actor}
                           </span>
@@ -1325,7 +1427,7 @@ export const DispatchBoard: React.FC<DispatchBoardProps> = ({
                         </div>
                         <p className="mt-0.5 text-slate-700 dark:text-slate-300">{entry.details}</p>
                         {entry.reason && (
-                          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                          <p className="mt-0.5 text-[12px] text-slate-500 dark:text-slate-400">
                             Reason: {entry.reason}
                           </p>
                         )}

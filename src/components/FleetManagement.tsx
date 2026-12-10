@@ -297,8 +297,8 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
       )}
 
       {/* Ambulances Section */}
-      <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+      <div className="border border-slate-200/80 dark:border-white/[0.07] bg-white dark:bg-slate-900/80 shadow-card rounded-lg overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-slate-200/70 dark:border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-display font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
               <Truck className="w-4 h-4 text-slate-700 dark:text-slate-300" />
@@ -327,7 +327,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
             <button
               type="button"
               onClick={() => setShowAddUnit((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded-md hover:bg-slate-800 dark:hover:bg-white cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-gradient-to-br from-brand-700 to-brand-600 shadow-sm shadow-brand-950/20 rounded-md hover:from-brand-600 hover:to-brand-500 cursor-pointer whitespace-nowrap"
             >
               <Plus className="w-3.5 h-3.5" />
               Add Ambulance
@@ -338,7 +338,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
         {showAddUnit && (
           <form
             onSubmit={handleCreateUnit}
-            className="p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-3 text-xs"
+            className="p-5 border-b border-slate-200/70 dark:border-white/[0.06] bg-slate-50/80 dark:bg-white/[0.02] space-y-3 text-xs"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-semibold text-slate-900 dark:text-slate-100">
@@ -346,7 +346,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
               </span>
               <div className="flex items-center gap-2">
                 {uCoords && (
-                  <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  <span className="text-[12px] font-mono text-slate-500 dark:text-slate-400">
                     Location: {formatGpsCoords(uCoords)}{' '}
                     <button
                       type="button"
@@ -360,7 +360,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                 <button
                   type="button"
                   onClick={() => onRequestDeviceLocation((c) => setUCoords(c))}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 text-[12px] font-medium bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded cursor-pointer"
                 >
                   <Crosshair className="w-3 h-3" />
                   Pin My Location
@@ -371,7 +371,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
             {/* Quick hospital stationing for new ambulance */}
             {facilities.length > 0 && (
               <div className="p-3 bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 rounded-md">
-                <label className="block text-[11px] font-medium text-blue-900 dark:text-blue-200 mb-1">
+                <label className="block text-[12px] font-medium text-blue-900 dark:text-blue-200 mb-1">
                   Place this ambulance directly at a real hospital location:
                 </label>
                 <select
@@ -396,7 +396,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                   ))}
                 </select>
                 {stationHospitalPick && (
-                  <div className="mt-1.5 text-[11px] text-emerald-700 dark:text-emerald-400 font-medium flex items-center gap-1">
+                  <div className="mt-1.5 text-[12px] text-emerald-700 dark:text-emerald-400 font-medium flex items-center gap-1">
                     <Check className="w-3 h-3" />
                     <span>
                       Ambulance will be stationed at {facilities.find((f) => f.id === stationHospitalPick)?.name} with exact GPS coordinates.
@@ -408,7 +408,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
               <div>
-                <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[12px] text-slate-500 dark:text-slate-400 mb-1">
                   Ambulance Name / Callsign <span className="text-red-600">*</span>
                 </label>
                 <input
@@ -417,17 +417,17 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                   value={uCallsign}
                   onChange={(e) => setUCallsign(e.target.value)}
                   placeholder="e.g., AMB-1"
-                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded font-mono"
+                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded font-mono"
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[12px] text-slate-500 dark:text-slate-400 mb-1">
                   Care Level
                 </label>
                 <select
                   value={uType}
                   onChange={(e) => setUType(e.target.value as UnitType)}
-                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded"
+                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded"
                 >
                   <option value="ALS">Advanced Care (ALS)</option>
                   <option value="BLS">Basic Care (BLS)</option>
@@ -435,7 +435,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                 </select>
               </div>
               <div>
-                <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[12px] text-slate-500 dark:text-slate-400 mb-1">
                   Station / Hospital Name
                 </label>
                 <input
@@ -443,11 +443,11 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                   value={uStation}
                   onChange={(e) => setUStation(e.target.value)}
                   placeholder="e.g., St. Paul's Hospital"
-                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded"
+                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded"
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[12px] text-slate-500 dark:text-slate-400 mb-1">
                   Area / Sector
                 </label>
                 <input
@@ -455,14 +455,14 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                   value={uSector}
                   onChange={(e) => setUSector(e.target.value)}
                   placeholder="e.g., Central District"
-                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded"
+                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
               <div>
-                <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[12px] text-slate-500 dark:text-slate-400 mb-1">
                   Lead Medic
                 </label>
                 <input
@@ -470,11 +470,11 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                   value={uLead}
                   onChange={(e) => setULead(e.target.value)}
                   placeholder="Lead Paramedic"
-                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded"
+                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded"
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[12px] text-slate-500 dark:text-slate-400 mb-1">
                   Driver
                 </label>
                 <input
@@ -482,11 +482,11 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                   value={uDriver}
                   onChange={(e) => setUDriver(e.target.value)}
                   placeholder="EMT Driver"
-                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded"
+                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded"
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[12px] text-slate-500 dark:text-slate-400 mb-1">
                   Shift Hours
                 </label>
                 <input
@@ -494,11 +494,11 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                   value={uShift}
                   onChange={(e) => setUShift(e.target.value)}
                   placeholder="08:00 - 20:00"
-                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded font-mono"
+                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded font-mono"
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[12px] text-slate-500 dark:text-slate-400 mb-1">
                   Oxygen %
                 </label>
                 <input
@@ -507,11 +507,11 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                   max={100}
                   value={uO2}
                   onChange={(e) => setUO2(e.target.value)}
-                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded font-mono"
+                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded font-mono"
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[12px] text-slate-500 dark:text-slate-400 mb-1">
                   Fuel %
                 </label>
                 <input
@@ -520,7 +520,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                   max={100}
                   value={uFuel}
                   onChange={(e) => setUFuel(e.target.value)}
-                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded font-mono"
+                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded font-mono"
                 />
               </div>
             </div>
@@ -535,7 +535,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
               </button>
               <button
                 type="submit"
-                className="px-4 py-1.5 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded font-medium cursor-pointer"
+                className="px-4 py-1.5 bg-gradient-to-br from-brand-700 to-brand-600 text-white shadow-sm shadow-brand-950/20 rounded font-medium cursor-pointer"
               >
                 Save Ambulance
               </button>
@@ -551,7 +551,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                <tr className="border-b border-slate-200/70 dark:border-white/[0.06] bg-slate-50/80 dark:bg-white/[0.02] text-[12px] font-semibold uppercase tracking-[0.08em] text-slate-400 dark:text-slate-500">
                   <th className="py-2.5 px-5">Ambulance &amp; Hospital Station</th>
                   <th className="py-2.5 px-3">Status</th>
                   <th className="py-2.5 px-3">Station at Hospital (Place Location)</th>
@@ -560,7 +560,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                   <th className="py-2.5 px-5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
                 {units.map((unit) => {
                   const isEditing = editingCrewUnitId === unit.id;
                   const activeIncident = unit.activeIncidentId
@@ -582,7 +582,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                       className={`transition-colors ${
                         selectedUnitId === unit.id
                           ? 'bg-slate-50 dark:bg-slate-800/60'
-                          : 'hover:bg-slate-50/70 dark:hover:bg-slate-800/30'
+                          : 'hover:bg-slate-50/80 dark:hover:bg-white/[0.03]'
                       }`}
                     >
                       <td className="py-3.5 px-5 align-top whitespace-nowrap">
@@ -596,7 +596,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                           <Building2 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
                           <span className="font-medium">{unit.homeStation || 'Unassigned Station'}</span>
                         </div>
-                        <div className="mt-0.5 text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">
+                        <div className="mt-0.5 text-[12px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">
                           {formatGpsCoords(unit.coords)}
                         </div>
                       </td>
@@ -613,7 +613,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                         >
                           {getUnitStatusLabel(unit.status)}
                         </div>
-                        <div className="mt-0.5 text-slate-500 dark:text-slate-400 font-mono text-[11px] tabular-nums">
+                        <div className="mt-0.5 text-slate-500 dark:text-slate-400 font-mono text-[12px] tabular-nums">
                           {activeIncident ? activeIncident.caseNumber : 'Ready for dispatch'}
                         </div>
                       </td>
@@ -621,7 +621,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                       {/* Station at Hospital Action */}
                       <td className="py-3.5 px-3 align-top min-w-[210px]" onClick={(e) => e.stopPropagation()}>
                         {facilities.length === 0 ? (
-                          <span className="text-[11px] text-slate-400">No hospitals registered yet</span>
+                          <span className="text-[12px] text-slate-400">No hospitals registered yet</span>
                         ) : (
                           <div className="space-y-1">
                             <select
@@ -633,7 +633,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                               }}
                               disabled={unit.status !== 'Available' && unit.status !== 'Out of Service'}
                               aria-label={`Station ${unit.callsign} at hospital`}
-                              className="w-full px-2 py-1 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded font-medium text-slate-800 dark:text-slate-200 cursor-pointer disabled:opacity-50"
+                              className="w-full px-2 py-1 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded font-medium text-slate-800 dark:text-slate-200 cursor-pointer disabled:opacity-50"
                             >
                               <option value="">-- Place at Hospital Location --</option>
                               {facilities.map((fac) => (
@@ -643,7 +643,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                               ))}
                             </select>
                             {matchingHospital && (
-                              <div className="text-[10px] text-emerald-700 dark:text-emerald-400 flex items-center gap-1 font-medium">
+                              <div className="text-[11px] text-emerald-700 dark:text-emerald-400 flex items-center gap-1 font-medium">
                                 <Check className="w-3 h-3" />
                                 <span>Stationed at real location of {matchingHospital.shortName}</span>
                               </div>
@@ -656,7 +656,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                         <div className="font-mono text-slate-800 dark:text-slate-200 tabular-nums">
                           O2 {unit.equipment.oxygenPct}% · Fuel {unit.equipment.fuelPct}%
                         </div>
-                        <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                        <div className="mt-0.5 text-[12px] text-slate-500 dark:text-slate-400">
                           {unit.equipment.defibReady ? 'Equipment checked' : 'Needs check'}
                         </div>
                       </td>
@@ -669,14 +669,14 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                               value={leadInput}
                               onChange={(e) => setLeadInput(e.target.value)}
                               placeholder="Lead medic"
-                              className="w-full px-2 py-1 text-xs border border-slate-300 dark:border-slate-700 rounded bg-white dark:bg-slate-950"
+                              className="w-full px-2 py-1 text-xs border border-slate-200/80 dark:border-white/10 rounded bg-white dark:bg-slate-950/60"
                             />
                             <input
                               type="text"
                               value={driverInput}
                               onChange={(e) => setDriverInput(e.target.value)}
                               placeholder="Driver"
-                              className="w-full px-2 py-1 text-xs border border-slate-300 dark:border-slate-700 rounded bg-white dark:bg-slate-950"
+                              className="w-full px-2 py-1 text-xs border border-slate-200/80 dark:border-white/10 rounded bg-white dark:bg-slate-950/60"
                             />
                             <div className="flex items-center gap-1.5">
                               <input
@@ -684,12 +684,12 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                                 value={shiftInput}
                                 onChange={(e) => setShiftInput(e.target.value)}
                                 placeholder="Shift hours"
-                                className="w-full px-2 py-1 text-xs font-mono border border-slate-300 dark:border-slate-700 rounded bg-white dark:bg-slate-950"
+                                className="w-full px-2 py-1 text-xs font-mono border border-slate-200/80 dark:border-white/10 rounded bg-white dark:bg-slate-950/60"
                               />
                               <button
                                 type="button"
                                 onClick={() => saveCrew(unit.id)}
-                                className="px-2.5 py-1 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded text-xs font-medium cursor-pointer inline-flex items-center gap-1 shrink-0"
+                                className="px-2.5 py-1 bg-gradient-to-br from-brand-700 to-brand-600 text-white shadow-sm shadow-brand-950/20 rounded text-xs font-medium cursor-pointer inline-flex items-center gap-1 shrink-0"
                               >
                                 <Check className="w-3 h-3" />
                                 Save
@@ -717,7 +717,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                           <button
                             type="button"
                             onClick={() => onVerifyEquipment(unit.id)}
-                            className="inline-flex items-center gap-1 px-2 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded hover:bg-slate-50/80 dark:hover:bg-white/[0.05] cursor-pointer"
                           >
                             <CheckSquare className="w-3 h-3" />
                             Check
@@ -725,7 +725,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                           <button
                             type="button"
                             onClick={() => startEditCrew(unit)}
-                            className="inline-flex items-center gap-1 px-2 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded hover:bg-slate-50/80 dark:hover:bg-white/[0.05] cursor-pointer"
                           >
                             <Edit3 className="w-3 h-3" />
                             Crew
@@ -738,7 +738,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                                 className={`inline-flex items-center gap-1 px-2 py-1.5 text-xs font-medium rounded border cursor-pointer ${
                                   unit.status === 'Out of Service'
                                     ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800'
-                                    : 'text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'
+                                    : 'text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border-slate-200/80 dark:border-white/10'
                                 }`}
                               >
                                 {unit.status === 'Out of Service' ? (
@@ -775,8 +775,8 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
       </div>
 
       {/* Hospitals Section */}
-      <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+      <div className="border border-slate-200/80 dark:border-white/[0.07] bg-white dark:bg-slate-900/80 shadow-card rounded-lg overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-slate-200/70 dark:border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-display font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
               <Building2 className="w-4 h-4 text-slate-700 dark:text-slate-300" />
@@ -789,7 +789,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
           <button
             type="button"
             onClick={() => setShowAddFacility((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded-md hover:bg-slate-800 dark:hover:bg-white cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-gradient-to-br from-brand-700 to-brand-600 shadow-sm shadow-brand-950/20 rounded-md hover:from-brand-600 hover:to-brand-500 cursor-pointer whitespace-nowrap"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Hospital
@@ -799,7 +799,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
         {showAddFacility && (
           <form
             onSubmit={handleCreateFacility}
-            className="p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-3.5 text-xs"
+            className="p-5 border-b border-slate-200/70 dark:border-white/[0.06] bg-slate-50/80 dark:bg-white/[0.02] space-y-3.5 text-xs"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-semibold text-slate-900 dark:text-slate-100">
@@ -807,7 +807,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
               </span>
               <div className="flex items-center gap-2">
                 {fCoords && (
-                  <span className="text-[11px] font-mono text-slate-600 dark:text-slate-400">
+                  <span className="text-[12px] font-mono text-slate-600 dark:text-slate-400">
                     GPS: {formatGpsCoords(fCoords)}{' '}
                     <button
                       type="button"
@@ -821,7 +821,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                 <button
                   type="button"
                   onClick={() => onRequestDeviceLocation((c) => setFCoords(c))}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 text-[12px] font-medium bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded cursor-pointer"
                 >
                   <Crosshair className="w-3 h-3" />
                   Pin My Location
@@ -830,8 +830,8 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
             </div>
 
             {/* Real Hospital Name Search */}
-            <div className="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md space-y-2">
-              <label className="block text-[11px] font-medium text-slate-700 dark:text-slate-300">
+            <div className="p-3 bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-white/[0.06] rounded-md space-y-2">
+              <label className="block text-[12px] font-medium text-slate-700 dark:text-slate-300">
                 Search Real Hospital Location by Name (Worldwide Directory):
               </label>
               <div className="flex items-center gap-2">
@@ -848,7 +848,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                       }
                     }}
                     placeholder="e.g. St. Paul's Hospital, Tikur Anbessa Hospital, Bellevue Hospital..."
-                    className="w-full pl-8 pr-3 py-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded text-xs"
+                    className="w-full pl-8 pr-3 py-1.5 bg-slate-50/70 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 rounded text-xs"
                   />
                 </div>
                 <button
@@ -872,13 +872,13 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
               </div>
 
               {hospitalSearchError && (
-                <div className="text-[11px] text-amber-700 dark:text-amber-400">
+                <div className="text-[12px] text-amber-700 dark:text-amber-400">
                   {hospitalSearchError}
                 </div>
               )}
 
               {hospitalSearchResults.length > 0 && (
-                <div className="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded bg-slate-50 dark:bg-slate-950 max-h-48 overflow-y-auto">
+                <div className="divide-y divide-slate-100 dark:divide-white/[0.05] border border-slate-200/70 dark:border-white/[0.06] rounded bg-slate-50/70 dark:bg-white/[0.03] max-h-48 overflow-y-auto">
                   {hospitalSearchResults.map((place) => (
                     <button
                       key={place.place_id}
@@ -890,11 +890,11 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                         <div className="font-semibold text-slate-900 dark:text-slate-100">
                           {place.display_name.split(',')[0]}
                         </div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
+                        <div className="text-[12px] text-slate-500 dark:text-slate-400 line-clamp-1">
                           {place.display_name}
                         </div>
                       </div>
-                      <span className="font-mono text-[10px] text-blue-700 dark:text-blue-400 shrink-0 tabular-nums">
+                      <span className="font-mono text-[11px] text-blue-700 dark:text-blue-400 shrink-0 tabular-nums">
                         {parseFloat(place.lat).toFixed(4)}, {parseFloat(place.lon).toFixed(4)}
                       </span>
                     </button>
@@ -905,7 +905,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
               <div className="sm:col-span-2">
-                <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[12px] text-slate-500 dark:text-slate-400 mb-1">
                   Hospital Name <span className="text-red-600">*</span>
                 </label>
                 <input
@@ -914,11 +914,11 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                   value={fName}
                   onChange={(e) => setFName(e.target.value)}
                   placeholder="e.g., St. Paul's Specialized Hospital"
-                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded"
+                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded"
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[12px] text-slate-500 dark:text-slate-400 mb-1">
                   Short Display Name
                 </label>
                 <input
@@ -926,11 +926,11 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                   value={fShort}
                   onChange={(e) => setFShort(e.target.value)}
                   placeholder="e.g., St. Paul's"
-                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded"
+                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded"
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[12px] text-slate-500 dark:text-slate-400 mb-1">
                   Care Type
                 </label>
                 <input
@@ -938,14 +938,14 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                   value={fSpec}
                   onChange={(e) => setFSpec(e.target.value)}
                   placeholder="Emergency Department"
-                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded"
+                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
-                <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[12px] text-slate-500 dark:text-slate-400 mb-1">
                   Area / Neighborhood
                 </label>
                 <input
@@ -953,11 +953,11 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                   value={fSector}
                   onChange={(e) => setFSector(e.target.value)}
                   placeholder="e.g., Gulele District"
-                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded"
+                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded"
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[12px] text-slate-500 dark:text-slate-400 mb-1">
                   Total ER Bays
                 </label>
                 <input
@@ -965,11 +965,11 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                   min={1}
                   value={fTotalBays}
                   onChange={(e) => setFTotalBays(e.target.value)}
-                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded font-mono"
+                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded font-mono"
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[12px] text-slate-500 dark:text-slate-400 mb-1">
                   Open Bays Now
                 </label>
                 <input
@@ -977,17 +977,17 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                   min={0}
                   value={fAvailBays}
                   onChange={(e) => setFAvailBays(e.target.value)}
-                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded font-mono"
+                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded font-mono"
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-[12px] text-slate-500 dark:text-slate-400 mb-1">
                   Current Status
                 </label>
                 <select
                   value={fReadiness}
                   onChange={(e) => setFReadiness(e.target.value as FacilityReadiness)}
-                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded"
+                  className="w-full px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded"
                 >
                   <option value="Accepting">Open (Accepting patients)</option>
                   <option value="Busy">Busy</option>
@@ -1006,7 +1006,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
               </button>
               <button
                 type="submit"
-                className="px-4 py-1.5 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded font-medium cursor-pointer"
+                className="px-4 py-1.5 bg-gradient-to-br from-brand-700 to-brand-600 text-white shadow-sm shadow-brand-950/20 rounded font-medium cursor-pointer"
               >
                 Save Hospital
               </button>
@@ -1022,7 +1022,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                <tr className="border-b border-slate-200/70 dark:border-white/[0.06] bg-slate-50/80 dark:bg-white/[0.02] text-[12px] font-semibold uppercase tracking-[0.08em] text-slate-400 dark:text-slate-500">
                   <th className="py-2.5 px-5">Hospital</th>
                   <th className="py-2.5 px-3">Area &amp; Real Location</th>
                   <th className="py-2.5 px-3">Ambulances Stationed Here</th>
@@ -1030,7 +1030,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                   <th className="py-2.5 px-5 text-right">Status &amp; Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.05] text-xs">
                 {facilities.map((fac) => {
                   const stationedUnits = units.filter(
                     (u) =>
@@ -1047,20 +1047,20 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                   );
 
                   return (
-                    <tr key={fac.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                    <tr key={fac.id} className="hover:bg-slate-50/80 dark:hover:bg-white/[0.03]">
                       <td className="py-3 px-5 font-medium text-slate-900 dark:text-slate-100 align-top">
                         <div className="flex items-center gap-1.5">
                           <Building2 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
                           <span>{fac.name}</span>
                         </div>
-                        <div className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                        <div className="mt-0.5 text-[12px] text-slate-500 dark:text-slate-400">
                           {fac.specialty}
                         </div>
                       </td>
 
                       <td className="py-3 px-3 text-slate-600 dark:text-slate-400 align-top">
                         <div>{fac.sector}</div>
-                        <div className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums flex items-center gap-1">
+                        <div className="mt-0.5 font-mono text-[12px] text-slate-500 dark:text-slate-400 tabular-nums flex items-center gap-1">
                           <MapPin className="w-3 h-3 text-red-500" />
                           <span>{formatGpsCoords(fac.coords)}</span>
                         </div>
@@ -1073,7 +1073,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                             stationedUnits.map((u) => (
                               <span
                                 key={u.id}
-                                className={`px-2 py-0.5 font-mono text-[10px] rounded border ${
+                                className={`px-2 py-0.5 font-mono text-[11px] rounded border ${
                                   u.status === 'Available'
                                     ? 'bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800'
                                     : 'bg-slate-100 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
@@ -1084,7 +1084,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                               </span>
                             ))
                           ) : (
-                            <span className="text-slate-400 text-[11px]">No ambulances stationed</span>
+                            <span className="text-slate-400 text-[12px]">No ambulances stationed</span>
                           )}
                         </div>
                         {availableOtherUnits.length > 0 && (
@@ -1096,7 +1096,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                                   handleStationAmbulance(e.target.value, fac.id);
                                 }
                               }}
-                              className="text-[10px] px-2 py-0.5 border border-slate-300 dark:border-slate-700 rounded bg-white dark:bg-slate-950 font-medium text-slate-700 dark:text-slate-300 cursor-pointer"
+                              className="text-[11px] px-2 py-0.5 border border-slate-200/80 dark:border-white/10 rounded bg-white dark:bg-slate-950/60 font-medium text-slate-700 dark:text-slate-300 cursor-pointer"
                             >
                               <option value="">+ Place Ambulance Here...</option>
                               {availableOtherUnits.map((u) => (
@@ -1114,7 +1114,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                           <button
                             type="button"
                             onClick={() => onAdjustFacilityBays(fac.id, -1)}
-                            className="w-5 h-5 border border-slate-200 dark:border-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                            className="w-5 h-5 border border-slate-200/80 dark:border-white/10 rounded hover:bg-slate-100/80 dark:hover:bg-white/[0.06] cursor-pointer"
                           >
                             -
                           </button>
@@ -1124,7 +1124,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                           <button
                             type="button"
                             onClick={() => onAdjustFacilityBays(fac.id, 1)}
-                            className="w-5 h-5 border border-slate-200 dark:border-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                            className="w-5 h-5 border border-slate-200/80 dark:border-white/10 rounded hover:bg-slate-100/80 dark:hover:bg-white/[0.06] cursor-pointer"
                           >
                             +
                           </button>
@@ -1139,7 +1139,7 @@ export const FleetManagement: React.FC<FleetManagementProps> = ({
                               onUpdateFacilityReadiness(fac.id, e.target.value as FacilityReadiness)
                             }
                             aria-label={`Set status for ${fac.name}`}
-                            className={`px-2.5 py-1 text-xs font-medium border rounded bg-white dark:bg-slate-950 cursor-pointer ${
+                            className={`px-2.5 py-1 text-xs font-medium border rounded bg-white dark:bg-slate-950/60 cursor-pointer ${
                               fac.readiness === 'Accepting'
                                 ? 'text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800'
                                 : fac.readiness === 'Busy'

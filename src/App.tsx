@@ -4,6 +4,7 @@ import {
   Activity,
   BarChart3,
   Check,
+  ChevronDown,
   ClipboardList,
   Copy,
   ExternalLink,
@@ -52,8 +53,18 @@ import { FleetManagement } from './components/FleetManagement.tsx';
 import { AnalyticsView } from './components/AnalyticsView.tsx';
 import { PatientPortal } from './components/PatientPortal.tsx';
 import { PWAInstallButton } from './hooks/usePWA.tsx';
+import { BrandMark } from './components/BrandMark.tsx';
 
 const THEME_KEY = 'eads_theme_mode';
+
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'OP';
+  return parts
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? '')
+    .join('');
+}
 
 function isPatientPath(): boolean {
   if (typeof window === 'undefined') return false;
@@ -338,6 +349,17 @@ export default function App() {
 
   const activeIncidentCount = useMemo(
     () => incidents.filter((i) => i.status !== 'Closed' && i.status !== 'Cancelled').length,
+    [incidents]
+  );
+
+  const highUrgencyCount = useMemo(
+    () =>
+      incidents.filter(
+        (i) =>
+          i.status !== 'Closed' &&
+          i.status !== 'Cancelled' &&
+          i.triage.priority === 'P1'
+      ).length,
     [incidents]
   );
 
@@ -1255,61 +1277,75 @@ export default function App() {
     analytics: 'Reports & History',
   };
 
+  const tabDescriptions: Record<WorkspaceTab, string> = {
+    dispatch: 'Live emergency queue, unit assignment, and incident command.',
+    intake: 'Capture the essentials and open a new emergency call.',
+    triage: 'Assess urgency with protocol guidance and clinical checks.',
+    fleet: 'Ambulance readiness, crew status, and hospital capacity.',
+    analytics: 'Response performance, outcomes, and audit history.',
+  };
+
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col lg:flex-row">
-      {/* Sidebar */}
-      <aside className="lg:w-60 lg:shrink-0 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between">
-        <div>
-          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-            <span className="font-display text-base font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0">
-              Ambulance Dispatch
-            </span>
+      <div className="app-canvas flex min-h-screen flex-col text-slate-900 dark:text-slate-100 lg:flex-row">
+        {/* Sidebar */}
+        <aside className="sidebar-shell flex flex-col border-b border-white/10 text-slate-100 lg:sticky lg:top-0 lg:h-screen lg:w-[272px] lg:shrink-0 lg:border-b-0 lg:border-r">
+          <div className="flex items-center justify-between px-4 pb-4 pt-4 sm:px-5 lg:px-6 lg:pb-5 lg:pt-6">
+            <button
+              type="button"
+              onClick={() => setActiveTab('dispatch')}
+              className="rounded-xl text-left cursor-pointer"
+              aria-label="FastMed home"
+            >
+              <BrandMark onDark />
+            </button>
             <button
               type="button"
               onClick={() => setIsDark((d) => !d)}
               aria-label="Toggle dark mode"
-              className="p-1.5 rounded-md text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/10 hover:text-white lg:hidden cursor-pointer"
             >
-              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
           </div>
 
-          <nav className="p-3 flex lg:flex-col gap-1 overflow-x-auto">
+          <div className="eyebrow hidden px-6 pb-2 pt-1 text-white/30 lg:block">Operations</div>
+
+          <nav className="flex gap-1.5 overflow-x-auto px-3 pb-3 lg:flex-col lg:overflow-visible lg:px-4 lg:pb-0">
             {(
               [
                 {
                   key: 'dispatch',
                   label: 'Active Calls',
-                  icon: <LayoutDashboard className="w-4 h-4 shrink-0" />,
+                  icon: <LayoutDashboard className="h-4 w-4 shrink-0" />,
                   badge: activeIncidentCount,
                   badgeTone: 'neutral',
                 },
                 {
                   key: 'intake',
                   label: 'New Call',
-                  icon: <FilePlus2 className="w-4 h-4 shrink-0" />,
+                  icon: <FilePlus2 className="h-4 w-4 shrink-0" />,
                   badge: null,
                   badgeTone: 'neutral',
                 },
                 {
                   key: 'triage',
                   label: 'Urgency & Checks',
-                  icon: <Activity className="w-4 h-4 shrink-0" />,
+                  icon: <Activity className="h-4 w-4 shrink-0" />,
                   badge: flaggedTriageCount > 0 ? flaggedTriageCount : null,
                   badgeTone: 'amber',
                 },
                 {
                   key: 'fleet',
                   label: 'Ambulances & Hospitals',
-                  icon: <Truck className="w-4 h-4 shrink-0" />,
+                  icon: <Truck className="h-4 w-4 shrink-0" />,
                   badge: availableUnitCount,
                   badgeTone: 'emerald',
                 },
                 {
                   key: 'analytics',
                   label: 'Reports & History',
-                  icon: <BarChart3 className="w-4 h-4 shrink-0" />,
+                  icon: <BarChart3 className="h-4 w-4 shrink-0" />,
                   badge: null,
                   badgeTone: 'neutral',
                 },
@@ -1321,35 +1357,46 @@ export default function App() {
                   key={item.key}
                   type="button"
                   onClick={() => setActiveTab(item.key)}
-                  className={`relative flex items-center justify-between gap-2 px-3 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`group relative flex shrink-0 items-center justify-between gap-2.5 whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-semibold transition-colors cursor-pointer lg:px-3 lg:py-2.5 ${
                     isActive
-                      ? 'text-white dark:text-slate-900'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      ? 'text-white'
+                      : 'text-slate-400 hover:bg-white/[0.04] hover:text-white'
                   }`}
                 >
                   {isActive && (
-                    <motion.span
-                      layoutId="dispatcherActiveNav"
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 rounded-md bg-slate-900 dark:bg-slate-100"
-                    />
+                    <>
+                      <motion.span
+                        layoutId="dispatcherActiveNav"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        className="absolute inset-0 rounded-xl bg-white/[0.08] ring-1 ring-white/10"
+                      />
+                      <span className="absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-r-full bg-brand-400" />
+                    </>
                   )}
                   <span className="relative z-10 inline-flex items-center gap-2.5">
-                    {item.icon}
+                    <span
+                      className={`grid h-8 w-8 place-items-center rounded-lg border transition-colors ${
+                        isActive
+                          ? 'border-brand-400/30 bg-brand-400/15 text-brand-300'
+                          : 'border-white/[0.06] bg-white/[0.04] text-slate-400 group-hover:text-white'
+                      }`}
+                    >
+                      {item.icon}
+                    </span>
                     <span>{item.label}</span>
                   </span>
                   {item.badge !== null && (
                     <span
-                      className={`relative z-10 font-mono text-[11px] tabular-nums ${
+                      className={`relative z-10 rounded-full px-2 py-0.5 font-mono text-[11px] tabular-nums ${
                         isActive
                           ? item.badgeTone === 'amber'
-                            ? 'text-amber-300 dark:text-amber-700'
-                            : 'text-slate-300 dark:text-slate-600'
+                            ? 'bg-amber-400/15 text-amber-300'
+                            : 'bg-white/10 text-slate-200'
                           : item.badgeTone === 'amber'
-                          ? 'text-amber-700 dark:text-amber-400 font-semibold'
-                          : item.badgeTone === 'emerald'
-                          ? 'text-emerald-700 dark:text-emerald-400'
-                          : 'text-slate-500 dark:text-slate-400'
+                            ? 'bg-amber-400/10 text-amber-300'
+                            : item.badgeTone === 'emerald'
+                              ? 'bg-emerald-400/10 text-emerald-300'
+                              : 'bg-white/[0.06] text-slate-400'
                       }`}
                     >
                       {item.badge}
@@ -1359,181 +1406,291 @@ export default function App() {
               );
             })}
           </nav>
-        </div>
 
-        {/* Patient App Link + Dispatcher Name */}
-        <div className="hidden lg:block p-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
-          <div className="p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-md space-y-2">
-            <div className="text-[11px] font-semibold text-slate-800 dark:text-slate-200">
-              Patient Request App
-            </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
-              Let patients register requests &amp; share GPS from <span className="font-mono">/patient</span>.
-            </p>
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => switchMode('patient')}
-                className="flex-1 inline-flex items-center justify-center gap-1 px-2 py-1 text-[11px] font-medium text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded hover:bg-slate-800 dark:hover:bg-white cursor-pointer"
-              >
-                <ExternalLink className="w-3 h-3" />
-                Open
-              </button>
-              <button
-                type="button"
-                onClick={handleCopyPatientLink}
-                className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-              >
-                {copiedLink ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
-                {copiedLink ? 'Copied' : 'Link'}
-              </button>
-            </div>
-          </div>
-
-          <div className="space-y-2.5">
-            <div>
-              <label
-                htmlFor="operator-name-input"
-                className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1"
-              >
-                Your Name
-              </label>
-              <input
-                id="operator-name-input"
-                type="text"
-                value={operatorName}
-                onChange={(e) => setOperatorName(e.target.value)}
-                placeholder="Enter your name..."
-                className="w-full px-2.5 py-1.5 text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded focus:outline-none focus:border-slate-900 dark:focus:border-slate-400"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="dispatch-phone-input"
-                className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1"
-              >
-                Dispatch Phone #
-              </label>
-              <input
-                id="dispatch-phone-input"
-                type="tel"
-                value={emergencyPhone}
-                onChange={(e) => setEmergencyPhone(e.target.value)}
-                placeholder="e.g. 911 or local desk #"
-                className="w-full px-2.5 py-1.5 text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded focus:outline-none focus:border-slate-900 dark:focus:border-slate-400"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="dispatch-sms-input"
-                className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1"
-              >
-                Dispatch SMS #
-              </label>
-              <input
-                id="dispatch-sms-input"
-                type="tel"
-                value={emergencySms}
-                onChange={(e) => setEmergencySms(e.target.value)}
-                placeholder="SMS # for no-Wi-Fi text"
-                className="w-full px-2.5 py-1.5 text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded focus:outline-none focus:border-slate-900 dark:focus:border-slate-400"
-              />
-            </div>
-          </div>
-
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between">
-            <span>Current Time</span>
-            <span className="font-mono text-slate-800 dark:text-slate-200 tabular-nums">
-              {new Date(nowMs).toLocaleTimeString([], {
-                hour: '2-digit',
-                minute: '2-digit',
-                hour12: true,
-              })}
-            </span>
-          </div>
-        </div>
-      </aside>
-
-      {/* Main Content */}
-      <div className="flex-1 min-w-0 flex flex-col">
-        <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-5 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
-          <h1 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0">
-            {tabTitles[activeTab]}
-          </h1>
-
-          <div className="flex items-center gap-2.5 shrink-0">
-            {activeTab === 'dispatch' && (
-              <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search call #, address, caller..."
-                  className="w-40 sm:w-60 pl-8 pr-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-slate-900 dark:focus:border-slate-400"
-                />
+          <div className="mt-auto hidden flex-col gap-3 px-4 pb-5 pt-6 lg:flex">
+            <div className="hidden rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 [@media(min-height:980px)]:block">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/40">
+                  Shift snapshot
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-emerald-300/80">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  Live
+                </span>
               </div>
-            )}
+              <div className="mt-3 grid grid-cols-3 gap-2">
+                <div className="rounded-lg border border-white/[0.07] bg-white/[0.03] px-2 py-1.5">
+                  <div className="font-mono text-base font-semibold leading-none text-white tabular-nums">
+                    {activeIncidentCount}
+                  </div>
+                  <div className="mt-1.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-white/35">
+                    Open
+                  </div>
+                </div>
+                <div className="rounded-lg border border-white/[0.07] bg-white/[0.03] px-2 py-1.5">
+                  <div className="font-mono text-base font-semibold leading-none text-red-300 tabular-nums">
+                    {highUrgencyCount}
+                  </div>
+                  <div className="mt-1.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-white/35">
+                    P1
+                  </div>
+                </div>
+                <div className="rounded-lg border border-white/[0.07] bg-white/[0.03] px-2 py-1.5">
+                  <div className="font-mono text-base font-semibold leading-none text-emerald-300 tabular-nums">
+                    {availableUnitCount}
+                  </div>
+                  <div className="mt-1.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-white/35">
+                    Ready
+                  </div>
+                </div>
+              </div>
+            </div>
 
-            <PWAInstallButton />
+            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
+                  <span className="live-dot" />
+                  System online
+                </span>
+                <span className="rounded-md bg-emerald-400/10 px-1.5 py-0.5 font-mono text-[10px] text-emerald-300">
+                  24/7
+                </span>
+              </div>
+              <div className="mt-2 flex items-end justify-between gap-2">
+                <span className="font-display text-[26px] font-bold leading-none tracking-tight text-white tabular-nums">
+                  {new Date(nowMs).toLocaleTimeString([], {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true,
+                  })}
+                </span>
+                <span className="pb-0.5 text-[11px] text-white/40">
+                  {new Date(nowMs).toLocaleDateString([], {
+                    weekday: 'short',
+                    month: 'short',
+                    day: 'numeric',
+                  })}
+                </span>
+              </div>
+            </div>
 
-            <button
-              type="button"
-              onClick={() => switchMode('patient')}
-              className="lg:hidden inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-              Patient App
-            </button>
+            <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.07] to-transparent p-3.5">
+              <div className="flex items-start gap-2.5">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-400/15 text-brand-300">
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </span>
+                <div className="min-w-0">
+                  <div className="text-[12px] font-semibold text-white">Patient request app</div>
+                  <p className="mt-0.5 text-[11px] leading-snug text-white/45">
+                    Share a public SOS link with callers.
+                  </p>
+                </div>
+              </div>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => switchMode('patient')}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-semibold text-ink-900 hover:bg-brand-50 cursor-pointer"
+                >
+                  Open app
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopyPatientLink}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-[11px] font-medium text-white/80 hover:bg-white/10 cursor-pointer"
+                >
+                  {copiedLink ? (
+                    <Check className="h-3 w-3 text-emerald-300" />
+                  ) : (
+                    <Copy className="h-3 w-3" />
+                  )}
+                  {copiedLink ? 'Copied' : 'Copy link'}
+                </button>
+              </div>
+            </div>
 
-            {activeTab !== 'intake' ? (
-              <button
-                type="button"
-                onClick={() => setActiveTab('intake')}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded-md hover:bg-slate-800 dark:hover:bg-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <FilePlus2 className="w-3.5 h-3.5" />
-                <span>New Call</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setActiveTab('dispatch')}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <ClipboardList className="w-3.5 h-3.5" />
-                <span>Back to Active Calls</span>
-              </button>
-            )}
+            <details className="group rounded-2xl border border-white/10 bg-white/[0.04]">
+              <summary className="flex cursor-pointer list-none items-center gap-2.5 p-3 [&::-webkit-details-marker]:hidden">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-400/30 to-brand-700/30 font-display text-[12px] font-bold text-brand-200 ring-1 ring-white/10">
+                  {getInitials(operatorName)}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[12px] font-semibold text-white">
+                    {operatorName.trim() || 'Set dispatcher name'}
+                  </span>
+                  <span className="block text-[11px] text-white/40">Dispatcher on duty</span>
+                </span>
+                <ChevronDown className="h-4 w-4 shrink-0 text-white/35 transition-transform group-open:rotate-180" />
+              </summary>
+
+              <div className="space-y-2.5 border-t border-white/10 px-3.5 pb-3.5 pt-3">
+                <div>
+                  <label
+                    htmlFor="operator-name-input"
+                    className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.12em] text-white/40"
+                  >
+                    Your name
+                  </label>
+                  <input
+                    id="operator-name-input"
+                    type="text"
+                    value={operatorName}
+                    onChange={(e) => setOperatorName(e.target.value)}
+                    placeholder="Enter your name..."
+                    className="w-full rounded-lg border border-white/10 bg-white/[0.05] px-2.5 py-1.5 text-[12px] text-white placeholder:text-white/30 focus:border-brand-400"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="dispatch-phone-input"
+                    className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.12em] text-white/40"
+                  >
+                    Dispatch phone
+                  </label>
+                  <input
+                    id="dispatch-phone-input"
+                    type="tel"
+                    value={emergencyPhone}
+                    onChange={(e) => setEmergencyPhone(e.target.value)}
+                    placeholder="e.g. 911 or desk #"
+                    className="w-full rounded-lg border border-white/10 bg-white/[0.05] px-2.5 py-1.5 text-[12px] text-white placeholder:text-white/30 focus:border-brand-400"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="dispatch-sms-input"
+                    className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.12em] text-white/40"
+                  >
+                    Dispatch SMS
+                  </label>
+                  <input
+                    id="dispatch-sms-input"
+                    type="tel"
+                    value={emergencySms}
+                    onChange={(e) => setEmergencySms(e.target.value)}
+                    placeholder="SMS # for no-Wi-Fi text"
+                    className="w-full rounded-lg border border-white/10 bg-white/[0.05] px-2.5 py-1.5 text-[12px] text-white placeholder:text-white/30 focus:border-brand-400"
+                  />
+                </div>
+              </div>
+            </details>
+
+            <div className="flex items-center justify-between px-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/20">
+              <span>FastMed Console</span>
+              <span>v2.0</span>
+            </div>
           </div>
-        </header>
+        </aside>
 
-        <main className="flex-1 p-5 sm:p-6 max-w-[1440px] w-full mx-auto space-y-4">
+        {/* Main Content */}
+        <div className="flex min-w-0 flex-1 flex-col">
+          <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl dark:border-white/[0.06] dark:bg-slate-950/75">
+            <div className="mx-auto flex min-h-[76px] max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-7">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-700 dark:text-brand-400">
+                  <span className="live-dot" />
+                  <span>Live operations</span>
+                  <span className="text-slate-300 dark:text-slate-700">/</span>
+                  <span className="font-mono text-[11px] font-medium normal-case tracking-normal text-slate-500 tabular-nums dark:text-slate-400">
+                    {new Date(nowMs).toLocaleTimeString([], {
+                      hour: '2-digit',
+                      minute: '2-digit',
+                      hour12: true,
+                    })}
+                  </span>
+                </div>
+                <h1 className="mt-0.5 truncate text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                  {tabTitles[activeTab]}
+                </h1>
+                <p className="hidden truncate text-[12px] text-slate-500 dark:text-slate-400 sm:block">
+                  {tabDescriptions[activeTab]}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                {activeTab === 'dispatch' && (
+                  <div className="relative hidden md:block">
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                    <input
+                      type="search"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search call #, address, caller..."
+                      className="w-44 rounded-xl border border-slate-200/80 bg-white/80 py-2 pl-9 pr-3 text-[12px] text-slate-700 shadow-xs transition-all placeholder:text-slate-400 focus:w-64 focus:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:focus:bg-white/[0.07] xl:w-60"
+                    />
+                  </div>
+                )}
+
+                <PWAInstallButton />
+
+                <button
+                  type="button"
+                  onClick={() => setIsDark((d) => !d)}
+                  aria-label="Toggle dark mode"
+                  className="hidden h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-500 hover:border-brand-300 hover:text-brand-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-brand-500/40 dark:hover:text-brand-300 lg:inline-flex cursor-pointer"
+                >
+                  {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => switchMode('patient')}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-2 text-[12px] font-medium text-slate-600 hover:border-brand-300 hover:text-brand-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-brand-500/40 dark:hover:text-brand-300 lg:hidden cursor-pointer"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  Patient app
+                </button>
+
+                {activeTab !== 'intake' ? (
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('intake')}
+                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-brand-700 to-brand-600 px-4 py-2.5 text-[12px] font-semibold text-white shadow-lg shadow-brand-900/20 transition-all hover:from-brand-600 hover:to-brand-500 hover:shadow-brand-900/30 cursor-pointer"
+                  >
+                    <FilePlus2 className="h-4 w-4" />
+                    <span>New Call</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('dispatch')}
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-4 py-2.5 text-[12px] font-medium text-slate-600 hover:border-brand-300 hover:text-brand-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-brand-500/40 dark:hover:text-brand-300 cursor-pointer"
+                  >
+                    <ClipboardList className="h-4 w-4" />
+                    <span>Back to Active Calls</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          </header>
+
+          <main className="mx-auto w-full min-w-0 max-w-[1600px] flex-1 space-y-5 px-4 py-5 sm:px-7 sm:py-7">
           {loadError && (
-            <div className="px-4 py-2.5 text-xs text-red-800 dark:text-red-300 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-md">
-              {loadError}
+            <div className="flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-red-500" />
+              <span className="font-medium">{loadError}</span>
             </div>
           )}
           {askDispatcherLocation && !deviceCoords && !geoError && (
-            <div className="px-4 py-2.5 text-xs text-blue-950 dark:text-blue-100 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 rounded-md flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-2">
-                <MapPin className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400 shrink-0" />
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sky-200 bg-sky-50/80 px-4 py-3 text-xs text-sky-950 dark:border-sky-900/60 dark:bg-sky-950/40 dark:text-sky-100">
+              <span className="inline-flex items-center gap-2.5">
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-sky-100 text-sky-700 dark:bg-sky-400/10 dark:text-sky-300">
+                  <MapPin className="h-3.5 w-3.5 shrink-0" />
+                </span>
                 <span>Turn on location to pinpoint calls and ambulances quickly from this device.</span>
               </span>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => handleRequestDeviceLocation()}
-                  className="px-3 py-1 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded cursor-pointer"
+                  className="rounded-lg bg-sky-700 px-3 py-1.5 text-[12px] font-semibold text-white hover:bg-sky-600 cursor-pointer"
                 >
-                  Turn On Location
+                  Turn on location
                 </button>
                 <button
                   type="button"
                   onClick={() => setAskDispatcherLocation(false)}
-                  className="text-[11px] opacity-75 hover:opacity-100 cursor-pointer"
+                  className="px-2 py-1.5 text-[12px] opacity-70 hover:opacity-100 cursor-pointer"
                 >
                   Not now
                 </button>
@@ -1541,28 +1698,28 @@ export default function App() {
             </div>
           )}
           {geoError && (
-            <div className="px-4 py-2.5 text-xs text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-md flex flex-wrap items-center justify-between gap-2">
-              <span>Location notice: {geoError}</span>
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-xs text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
+              <span className="font-medium">Location notice: {geoError}</span>
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={() => handleRequestDeviceLocation()}
-                  className="font-semibold underline cursor-pointer"
+                  className="font-semibold underline underline-offset-2 cursor-pointer"
                 >
-                  Try Again
+                  Try again
                 </button>
                 <a
                   href={typeof window !== 'undefined' ? window.location.href : '/'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline"
+                  className="underline underline-offset-2"
                 >
-                  Open in Full Tab
+                  Open in full tab
                 </a>
                 <button
                   type="button"
                   onClick={() => setGeoError('')}
-                  className="opacity-75 hover:opacity-100 cursor-pointer"
+                  className="opacity-70 hover:opacity-100 cursor-pointer"
                 >
                   Dismiss
                 </button>
@@ -1571,8 +1728,14 @@ export default function App() {
           )}
 
           {!loaded ? (
-            <div className="p-8 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg text-xs text-slate-500 dark:text-slate-400">
-              Loading...
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-8 shadow-card dark:border-white/[0.07] dark:bg-slate-900/80">
+              <div className="flex items-center gap-3">
+                <span className="h-8 w-8 animate-pulse rounded-xl bg-slate-100 dark:bg-white/[0.06]" />
+                <div className="space-y-2">
+                  <span className="block h-3 w-40 animate-pulse rounded-full bg-slate-100 dark:bg-white/[0.06]" />
+                  <span className="block h-3 w-64 animate-pulse rounded-full bg-slate-100 dark:bg-white/[0.04]" />
+                </div>
+              </div>
             </div>
           ) : (
             <AnimatePresence mode="wait">

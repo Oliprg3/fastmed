@@ -44,6 +44,7 @@ import {
 } from '../utils/dispatchUtils.ts';
 import { PWAInstallButton, useOnlineStatus } from '../hooks/usePWA.tsx';
 import { LiveDispatchMap } from './LiveDispatchMap.tsx';
+import { BrandMark } from './BrandMark.tsx';
 
 interface PatientPortalProps {
   isDark: boolean;
@@ -1131,17 +1132,19 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
   }, [trackedRequest]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
+    <div className="app-canvas flex min-h-screen flex-col text-slate-900 dark:text-slate-100">
       {/* Header */}
-      <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
-        <div className="max-w-2xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
+      <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl dark:border-white/[0.06] dark:bg-slate-950/75">
+        <div className="mx-auto flex max-w-2xl items-center justify-between gap-2 px-4 py-3 sm:px-5">
           <div className="flex items-center gap-2.5">
-            <span className="font-display text-sm sm:text-base font-bold tracking-tight">
-              Emergency Ambulance
+            <BrandMark compact />
+            <span className="hidden items-center gap-1.5 rounded-full border border-brand-200/80 bg-brand-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-brand-700 dark:border-brand-500/20 dark:bg-brand-400/10 dark:text-brand-300 sm:inline-flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
+              24/7 emergency help
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <PWAInstallButton />
 
             {!trackedRequest && !queuedSos && (
@@ -1152,10 +1155,10 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                   setErrorMsg('');
                   setMode(mode === 'request' ? 'lookup' : 'request');
                 }}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200/80 bg-white px-2.5 py-2 text-xs font-medium text-slate-600 hover:border-brand-300 hover:text-brand-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-brand-500/40 dark:hover:text-brand-300 cursor-pointer"
               >
-                <Search className="w-3.5 h-3.5" />
-                {mode === 'request' ? 'Track Call' : 'Back to SOS'}
+                <Search className="h-3.5 w-3.5" />
+                {mode === 'request' ? 'Track call' : 'Back to SOS'}
               </motion.button>
             )}
 
@@ -1163,15 +1166,15 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
               type="button"
               onClick={onToggleDark}
               aria-label="Toggle theme"
-              className="p-1.5 rounded-md text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200/80 bg-white text-slate-500 hover:text-brand-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-brand-300 cursor-pointer"
             >
-              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
           </div>
         </div>
       </header>
 
-      <main className="flex-1 max-w-2xl w-full mx-auto px-4 py-5 space-y-4">
+      <main className="mx-auto w-full max-w-2xl flex-1 space-y-4 px-4 py-5 sm:px-5 sm:py-6">
         {/* Proactive Ask-to-Turn-On-Location Banner */}
         <AnimatePresence initial={false}>
           {!locationDismissed &&
@@ -1236,7 +1239,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                         href={typeof window !== 'undefined' ? window.location.href : '/patient'}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-2.5 py-1.5 text-[11px] font-medium underline opacity-90 hover:opacity-100 whitespace-nowrap"
+                        className="px-2.5 py-1.5 text-[12px] font-medium underline opacity-90 hover:opacity-100 whitespace-nowrap"
                       >
                         Open Full Tab
                       </a>
@@ -1244,7 +1247,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                     <button
                       type="button"
                       onClick={() => setLocationDismissed(true)}
-                      className="px-2 py-1.5 text-[11px] opacity-75 hover:opacity-100 cursor-pointer"
+                      className="px-2 py-1.5 text-[12px] opacity-75 hover:opacity-100 cursor-pointer"
                     >
                       Not now
                     </button>
@@ -1312,12 +1315,12 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                     Keep this page open. Your alert and GPS pin will send automatically once connected, or call right now below—your call will be tracked too.
                   </p>
                 </div>
-                <span className="font-mono text-[11px] text-slate-500 tabular-nums shrink-0">
+                <span className="font-mono text-[12px] text-slate-500 tabular-nums shrink-0">
                   {formatTimeClock(queuedSos.queuedAt)}
                 </span>
               </div>
 
-              <div className="p-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded text-xs space-y-1">
+              <div className="p-3 bg-slate-50/70 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] rounded text-xs space-y-1">
                 <div>
                   <strong>GPS Pin:</strong> {formatGpsCoords(queuedSos.coords)}
                 </div>
@@ -1349,7 +1352,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                   onClick={() =>
                     handleCellularContactClick('sms', activeSmsNumber || 'Emergency SMS')
                   }
-                  className="inline-flex items-center justify-center gap-2 py-3 px-4 text-xs font-semibold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-md hover:bg-slate-200 dark:hover:bg-slate-700"
+                  className="inline-flex items-center justify-center gap-2 py-3 px-4 text-xs font-semibold text-slate-900 dark:text-slate-100 bg-slate-100/80 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 rounded-md hover:bg-slate-200 dark:hover:bg-slate-700"
                 >
                   <MessageSquare className="w-4 h-4" />
                   Send GPS via Text (SMS)
@@ -1390,12 +1393,12 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                       : 'We recorded your call and GPS pin offline. It will sync for live ambulance tracking as soon as internet returns.'}
                   </p>
                 </div>
-                <span className="font-mono text-[11px] text-slate-500 tabular-nums shrink-0">
+                <span className="font-mono text-[12px] text-slate-500 tabular-nums shrink-0">
                   {formatTimeClock(pendingCall.attemptedAt)}
                 </span>
               </div>
 
-              <div className="p-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded text-xs space-y-1">
+              <div className="p-3 bg-slate-50/70 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] rounded text-xs space-y-1">
                 <div>
                   <strong>Dialed:</strong> {pendingCall.dialedNumber}
                 </div>
@@ -1417,7 +1420,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                     if (profile.phone && !lookupPhone) setLookupPhone(profile.phone);
                     setMode('lookup');
                   }}
-                  className="inline-flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-semibold text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded-md hover:bg-slate-800 dark:hover:bg-white cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-semibold text-white bg-gradient-to-br from-brand-700 to-brand-600 shadow-sm shadow-brand-950/20 rounded-md hover:from-brand-600 hover:to-brand-500 cursor-pointer"
                 >
                   <Search className="w-3.5 h-3.5" />
                   Enter Call # Given on Phone
@@ -1428,7 +1431,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                   onClick={() =>
                     handleCellularContactClick('voice_call', activeCallNumber || 'Emergency (911)')
                   }
-                  className="inline-flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-medium text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md"
+                  className="inline-flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-medium text-slate-800 dark:text-slate-100 bg-slate-100/80 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md"
                 >
                   <PhoneCall className="w-3.5 h-3.5 text-red-700 dark:text-red-400" />
                   Call Again
@@ -1467,7 +1470,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                 )}
               </AnimatePresence>
 
-              <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg p-5 space-y-4">
+              <div className="border border-slate-200/80 dark:border-white/[0.07] bg-white dark:bg-slate-900/80 shadow-card rounded-lg p-5 space-y-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
@@ -1524,7 +1527,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                               />
                             </div>
                             <div
-                              className={`text-[11px] leading-tight ${
+                              className={`text-[12px] leading-tight ${
                                 completed
                                   ? 'font-medium text-slate-900 dark:text-slate-100'
                                   : 'text-slate-400 dark:text-slate-500'
@@ -1543,7 +1546,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                 <motion.div
                   layout
                   transition={PANEL_TRANSITION}
-                  className="p-4 bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-md"
+                  className="p-4 bg-slate-50/70 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.06] rounded-md"
                 >
                   {trackedRequest.assignedUnit ? (
                     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1580,7 +1583,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                             ~{trackedRequest.assignedUnit.etaMinutes} min away
                           </div>
                           {trackedRequest.assignedUnit.distanceKm !== null && (
-                            <div className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                            <div className="text-[12px] text-slate-500 dark:text-slate-400 tabular-nums">
                               {trackedRequest.assignedUnit.distanceKm} km distance
                             </div>
                           )}
@@ -1598,7 +1601,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                   )}
 
                   {trackedRequest.destinationFacility && (
-                    <div className="mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400">
+                    <div className="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-white/[0.06] text-xs text-slate-600 dark:text-slate-400">
                       Hospital:{' '}
                       <strong className="text-slate-900 dark:text-slate-100">
                         {trackedRequest.destinationFacility.name}
@@ -1617,7 +1620,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                     <div className="font-medium text-slate-900 dark:text-slate-100">
                       {trackedRequest.address}
                     </div>
-                    <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2">
+                    <div className="font-mono text-[12px] text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2">
                       <span>
                         GPS: {formatGpsCoords(trackedRequest.coords)}
                         {trackedRequest.landmark ? ` · ${trackedRequest.landmark}` : ''}
@@ -1643,7 +1646,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                         type="button"
                         disabled={updatingLocation || locating}
                         onClick={handleRefreshLiveLocation}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded-md hover:bg-slate-50/80 dark:hover:bg-white/[0.05] cursor-pointer disabled:opacity-50"
                       >
                         <Crosshair className="w-3.5 h-3.5" />
                         {updatingLocation || locating ? 'Updating GPS...' : 'Update My GPS Pin'}
@@ -1689,7 +1692,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                           activeCallNumber || 'Emergency (911)'
                         )
                       }
-                      className="inline-flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-medium text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md"
+                      className="inline-flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-medium text-slate-800 dark:text-slate-100 bg-slate-100/80 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md"
                     >
                       <PhoneCall className="w-3.5 h-3.5 text-red-700 dark:text-red-400" />
                       Call Dispatch
@@ -1700,7 +1703,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                       onClick={() =>
                         handleCellularContactClick('sms', activeSmsNumber || 'Emergency SMS')
                       }
-                      className="inline-flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-medium text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md"
+                      className="inline-flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-medium text-slate-800 dark:text-slate-100 bg-slate-100/80 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md"
                     >
                       <MessageSquare className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" />
                       Text GPS (SMS)
@@ -1725,11 +1728,11 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
 
               {/* OPTIONAL POST-SOS DETAILS */}
               {trackedRequest.status !== 'Closed' && trackedRequest.status !== 'Cancelled' && (
-                <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg overflow-hidden">
+                <div className="border border-slate-200/80 dark:border-white/[0.07] bg-white dark:bg-slate-900/80 shadow-card rounded-lg overflow-hidden">
                   <button
                     type="button"
                     onClick={() => setShowPostDetails((v) => !v)}
-                    className="w-full px-5 py-3.5 flex items-center justify-between text-xs font-semibold text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer"
+                    className="w-full px-5 py-3.5 flex items-center justify-between text-xs font-semibold text-slate-900 dark:text-slate-100 hover:bg-slate-50/80 dark:hover:bg-white/[0.05]/50 cursor-pointer"
                   >
                     <span>Add details while help is on the way (optional)</span>
                     {showPostDetails ? (
@@ -1761,14 +1764,14 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                                   ? trackedRequest.callerName
                                   : 'Your name'
                               }
-                              className="px-3 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                              className="px-3 py-2 bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                             />
                             <input
                               type="tel"
                               value={postPhone}
                               onChange={(e) => setPostPhone(e.target.value)}
                               placeholder={trackedRequest.callerPhone || 'Phone number'}
-                              className="px-3 py-2 font-mono bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                              className="px-3 py-2 font-mono bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                             />
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1777,14 +1780,14 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                               value={postAddress}
                               onChange={(e) => setPostAddress(e.target.value)}
                               placeholder="Exact street, apartment, or floor"
-                              className="px-3 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                              className="px-3 py-2 bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                             />
                             <input
                               type="text"
                               value={postComplaint}
                               onChange={(e) => setPostComplaint(e.target.value)}
                               placeholder="What happened? (e.g., chest pain)"
-                              className="px-3 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                              className="px-3 py-2 bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                             />
                           </div>
                           <div className="grid grid-cols-3 gap-2">
@@ -1793,7 +1796,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                               onChange={(e) =>
                                 setPostConsciousness(e.target.value as ConsciousnessLevel)
                               }
-                              className="px-2 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                              className="px-2 py-2 bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                             >
                               <option value="Unknown">Awake?</option>
                               <option value="Alert">Awake</option>
@@ -1805,7 +1808,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                               onChange={(e) =>
                                 setPostBreathing(e.target.value as BreathingStatus)
                               }
-                              className="px-2 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                              className="px-2 py-2 bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                             >
                               <option value="Unknown">Breathing?</option>
                               <option value="Normal">Normal</option>
@@ -1817,7 +1820,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                               onChange={(e) =>
                                 setPostBleeding(e.target.value as BleedingStatus)
                               }
-                              className="px-2 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                              className="px-2 py-2 bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                             >
                               <option value="Unknown">Bleeding?</option>
                               <option value="None">None</option>
@@ -1833,7 +1836,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                               whileTap={{ scale: 0.97 }}
                               type="submit"
                               disabled={savingPostDetails}
-                              className="px-3.5 py-1.5 font-medium text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded-md cursor-pointer"
+                              className="px-3.5 py-1.5 font-medium text-white bg-gradient-to-br from-brand-700 to-brand-600 shadow-sm shadow-brand-950/20 rounded-md cursor-pointer"
                             >
                               {savingPostDetails ? 'Saving...' : 'Send Details'}
                             </motion.button>
@@ -1846,7 +1849,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
               )}
 
               {/* Live Messages with Dispatcher */}
-              <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg p-5 space-y-3">
+              <div className="border border-slate-200/80 dark:border-white/[0.07] bg-white dark:bg-slate-900/80 shadow-card rounded-lg p-5 space-y-3">
                 <div className="text-xs font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
                   <MessageSquare className="w-3.5 h-3.5 text-slate-500" />
                   <span>Messages with Dispatch</span>
@@ -1868,10 +1871,10 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                           className={`p-2.5 rounded-md text-xs border ${
                             m.direction === 'inbound'
                               ? 'bg-slate-900 text-white border-slate-900 dark:bg-slate-100 dark:text-slate-900 dark:border-slate-100 ml-6'
-                              : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 mr-6'
+                              : 'bg-slate-50/70 dark:bg-white/[0.03] border-slate-200/70 dark:border-white/[0.06] mr-6'
                           }`}
                         >
-                          <div className="flex items-center justify-between gap-2 text-[11px] opacity-75">
+                          <div className="flex items-center justify-between gap-2 text-[12px] opacity-75">
                             <span>{m.sender}</span>
                             <span className="font-mono tabular-nums inline-flex items-center gap-1">
                               <Clock className="w-3 h-3" />
@@ -1892,13 +1895,13 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                       value={messageText}
                       onChange={(e) => setMessageText(e.target.value)}
                       placeholder="Write a message..."
-                      className="flex-1 px-3 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                      className="flex-1 px-3 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                     />
                     <motion.button
                       whileTap={{ scale: 0.96 }}
                       type="submit"
                       disabled={sendingMessage || !messageText.trim()}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded-md hover:bg-slate-800 dark:hover:bg-white disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-gradient-to-br from-brand-700 to-brand-600 shadow-sm shadow-brand-950/20 rounded-md hover:from-brand-600 hover:to-brand-500 disabled:opacity-50 cursor-pointer"
                     >
                       <Send className="w-3.5 h-3.5" />
                       Send
@@ -1926,13 +1929,13 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                       setShowPostDetails(false);
                       setCallNotice('');
                     }}
-                    className="px-4 py-2 text-xs font-medium text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded-md cursor-pointer"
+                    className="px-4 py-2 text-xs font-medium text-white bg-gradient-to-br from-brand-700 to-brand-600 shadow-sm shadow-brand-950/20 rounded-md cursor-pointer"
                   >
                     New Request
                   </button>
                 )}
 
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                <span className="text-[12px] text-slate-500 dark:text-slate-400">
                   Urgency: {getPriorityShortLabel(trackedRequest.priority)}
                 </span>
               </div>
@@ -1947,14 +1950,14 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                     onSubmit={handleCancelRequest}
                     className="overflow-hidden"
                   >
-                    <div className="p-4 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg space-y-2.5">
+                    <div className="p-4 border border-slate-200/80 dark:border-white/[0.07] bg-white dark:bg-slate-900/80 shadow-card rounded-lg space-y-2.5">
                       <div className="text-xs font-medium">Cancel this ambulance request?</div>
                       <input
                         type="text"
                         value={cancelReason}
                         onChange={(e) => setCancelReason(e.target.value)}
                         placeholder="Optional reason"
-                        className="w-full px-3 py-1.5 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded"
+                        className="w-full px-3 py-1.5 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded"
                       />
                       <div className="flex justify-end gap-2">
                         <button
@@ -1986,7 +1989,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
               exit={{ opacity: 0, y: -10 }}
               transition={PANEL_TRANSITION}
               onSubmit={handleLookup}
-              className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg p-5 space-y-4"
+              className="border border-slate-200/80 dark:border-white/[0.07] bg-white dark:bg-slate-900/80 shadow-card rounded-lg p-5 space-y-4"
             >
               <div>
                 <h1 className="text-base font-display font-semibold">Track Your Request</h1>
@@ -2005,7 +2008,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                     value={lookupCallNum}
                     onChange={(e) => setLookupCallNum(e.target.value)}
                     placeholder="e.g., CALL-26-1001"
-                    className="w-full px-3 py-2 text-xs font-mono bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                    className="w-full px-3 py-2 text-xs font-mono bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                   />
                 </div>
                 <div>
@@ -2018,7 +2021,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                     value={lookupPhone}
                     onChange={(e) => setLookupPhone(e.target.value)}
                     placeholder="Phone number"
-                    className="w-full px-3 py-2 text-xs font-mono bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                    className="w-full px-3 py-2 text-xs font-mono bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                   />
                 </div>
               </div>
@@ -2026,7 +2029,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                 whileTap={{ scale: 0.98 }}
                 type="submit"
                 disabled={lookingUp}
-                className="w-full py-2.5 text-xs font-medium text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded-md hover:bg-slate-800 dark:hover:bg-white cursor-pointer"
+                className="w-full py-2.5 text-xs font-medium text-white bg-gradient-to-br from-brand-700 to-brand-600 shadow-sm shadow-brand-950/20 rounded-md hover:from-brand-600 hover:to-brand-500 cursor-pointer"
               >
                 {lookingUp ? 'Checking...' : 'Check Status'}
               </motion.button>
@@ -2042,31 +2045,36 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
               className="space-y-4"
             >
               {/* BIG 1-TAP SOS CARD */}
-              <div className="border border-red-200 dark:border-red-900/70 bg-white dark:bg-slate-900 rounded-lg p-5 space-y-4">
-                <div className="text-center space-y-1">
-                  <h1 className="text-lg font-display font-bold text-slate-900 dark:text-slate-100">
+              <div className="relative space-y-5 overflow-hidden rounded-3xl border border-red-200/80 bg-white p-5 shadow-float dark:border-red-900/50 dark:bg-slate-900/80 sm:p-6">
+                <div className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full bg-red-500/10 blur-3xl" />
+                <div className="relative text-center">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-red-700 ring-1 ring-red-100 dark:bg-red-500/10 dark:text-red-300 dark:ring-red-500/20">
+                    <ShieldAlert className="h-3 w-3" />
+                    Emergency request
+                  </span>
+                  <h1 className="mt-3 text-2xl font-display font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-[26px]">
                     Need an ambulance right now?
                   </h1>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-slate-500 dark:text-slate-400">
                     No typing needed. One tap sends your GPS location
                     {profile.name ? ` and saved profile (${profile.name})` : ''} straight to dispatch.
                   </p>
                   {coords && (
-                    <div className="flex flex-wrap items-center justify-center gap-2 pt-0.5">
-                      <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
+                    <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                      <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700 ring-1 ring-emerald-100 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-500/20">
+                        <CheckCircle2 className="h-3.5 w-3.5" />
                         <span>
-                          Location Ready ({formatGpsCoords(coords)}
+                          Location ready ({formatGpsCoords(coords)}
                           {gpsAccuracyM !== null ? ` · ±${gpsAccuracyM}m` : ''})
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={() => setShowHomeMap((v) => !v)}
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-700 dark:text-blue-400 hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-full border border-slate-200/80 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600 hover:border-brand-300 hover:text-brand-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 cursor-pointer"
                       >
-                        <MapIcon className="w-3 h-3" />
-                        {showHomeMap ? 'Hide Map' : 'View My Pin on Map'}
+                        <MapIcon className="h-3 w-3" />
+                        {showHomeMap ? 'Hide map' : 'View my pin'}
                       </button>
                     </div>
                   )}
@@ -2099,9 +2107,9 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                 <div className="relative">
                   <motion.div
                     aria-hidden="true"
-                    animate={{ scale: [1, 1.03, 1], opacity: [0.35, 0, 0.35] }}
+                    animate={{ scale: [1, 1.03, 1], opacity: [0.3, 0, 0.3] }}
                     transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                    className="absolute inset-0 rounded-lg bg-red-600 pointer-events-none"
+                    className="pointer-events-none absolute inset-0 rounded-2xl bg-red-500"
                   />
                   <motion.button
                     whileHover={{ scale: 1.01 }}
@@ -2109,24 +2117,24 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                     type="button"
                     disabled={sendingSos}
                     onClick={handleOneTapSos}
-                    className="relative w-full py-5 px-6 rounded-lg bg-red-700 hover:bg-red-800 active:bg-red-900 text-white transition-colors flex flex-col items-center justify-center gap-1 cursor-pointer disabled:opacity-70 shadow-sm"
+                    className="relative flex w-full flex-col items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-br from-red-600 via-red-700 to-rose-800 px-6 py-5 text-white shadow-xl shadow-red-950/25 ring-1 ring-inset ring-white/15 transition-all hover:from-red-500 hover:to-rose-700 disabled:opacity-70 cursor-pointer sm:py-6"
                   >
-                    <span className="inline-flex items-center gap-2 text-base sm:text-lg font-display font-bold tracking-tight">
-                      <ShieldAlert className="w-5 h-5" />
-                      {sendingSos ? 'Sending GPS & Alert...' : 'SEND HELP NOW (1-Tap SOS)'}
+                    <span className="inline-flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight sm:text-xl">
+                      <ShieldAlert className="h-5 w-5 sm:h-6 sm:w-6" />
+                      {sendingSos ? 'Sending GPS & alert…' : 'SEND HELP NOW'}
                     </span>
-                    <span className="text-xs text-red-100">
+                    <span className="text-[12px] font-medium text-red-100/90">
                       {isOnline
-                        ? 'Sends immediate alert + you can add details after'
-                        : 'Offline: Saves on phone & sends when signal returns'}
+                        ? '1-tap SOS · sends your location instantly'
+                        : 'Offline · saves on phone and sends when signal returns'}
                     </span>
                   </motion.button>
                 </div>
 
                 {/* No Wi-Fi / Cellular Fallback Buttons — automatically logged & tracked */}
-                <div className="pt-1">
-                  <div className="text-[11px] text-center text-slate-500 dark:text-slate-400 mb-2">
-                    No Wi-Fi or internet? Call or text via regular cell signal (call gets tracked automatically):
+                <div className="relative">
+                  <div className="mb-2.5 text-center text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                    No internet? Call or text over the normal phone network — we still track it.
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
                     <motion.a
@@ -2139,9 +2147,9 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                           activeCallNumber || 'Emergency (911)'
                         )
                       }
-                      className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-medium text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200/80 bg-white px-3 py-3 text-xs font-semibold text-slate-700 shadow-xs hover:border-red-300 hover:text-red-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-red-500/40 dark:hover:text-red-300"
                     >
-                      <PhoneCall className="w-3.5 h-3.5 text-red-700 dark:text-red-400" />
+                      <PhoneCall className="h-4 w-4 text-red-600 dark:text-red-400" />
                       Call {activeCallNumber || 'Emergency'}
                     </motion.a>
                     <motion.a
@@ -2151,21 +2159,21 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                       onClick={() =>
                         handleCellularContactClick('sms', activeSmsNumber || 'Emergency SMS')
                       }
-                      className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-medium text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-md"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200/80 bg-white px-3 py-3 text-xs font-semibold text-slate-700 shadow-xs hover:border-sky-300 hover:text-sky-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-sky-500/40 dark:hover:text-sky-300"
                     >
-                      <MessageSquare className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" />
-                      Text GPS (SMS)
+                      <MessageSquare className="h-4 w-4 text-sky-600 dark:text-sky-400" />
+                      Text GPS
                     </motion.a>
                   </div>
                 </div>
               </div>
 
               {/* SAVED PROFILE */}
-              <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg overflow-hidden">
+              <div className="border border-slate-200/80 dark:border-white/[0.07] bg-white dark:bg-slate-900/80 shadow-card rounded-lg overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setShowProfile((v) => !v)}
-                  className="w-full px-5 py-3.5 flex items-center justify-between text-xs hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer"
+                  className="w-full px-5 py-3.5 flex items-center justify-between text-xs hover:bg-slate-50/80 dark:hover:bg-white/[0.05]/50 cursor-pointer"
                 >
                   <span className="inline-flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
                     <UserCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
@@ -2205,14 +2213,14 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                             value={profile.name}
                             onChange={(e) => setProfile((p) => ({ ...p, name: e.target.value }))}
                             placeholder="Your Full Name"
-                            className="px-3 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                            className="px-3 py-2 bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                           />
                           <input
                             type="tel"
                             value={profile.phone}
                             onChange={(e) => setProfile((p) => ({ ...p, phone: e.target.value }))}
                             placeholder="Your Phone Number"
-                            className="px-3 py-2 font-mono bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                            className="px-3 py-2 font-mono bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                           />
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2223,14 +2231,14 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                               setProfile((p) => ({ ...p, homeAddress: e.target.value }))
                             }
                             placeholder="Home Address (optional)"
-                            className="px-3 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                            className="px-3 py-2 bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                           />
                           <input
                             type="text"
                             value={profile.age}
                             onChange={(e) => setProfile((p) => ({ ...p, age: e.target.value }))}
                             placeholder="Age (optional)"
-                            className="px-3 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                            className="px-3 py-2 bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                           />
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2241,7 +2249,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                               setProfile((p) => ({ ...p, allergies: e.target.value }))
                             }
                             placeholder="Allergies (optional)"
-                            className="px-3 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                            className="px-3 py-2 bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                           />
                           <input
                             type="text"
@@ -2250,7 +2258,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                               setProfile((p) => ({ ...p, pastHistory: e.target.value }))
                             }
                             placeholder="Medical conditions (optional)"
-                            className="px-3 py-2 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                            className="px-3 py-2 bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                           />
                         </div>
                         <input
@@ -2260,7 +2268,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                             setProfile((p) => ({ ...p, emergencyPhone: e.target.value }))
                           }
                           placeholder="Personal Emergency / Local Dispatch Phone # for Call & SMS fallback"
-                          className="w-full px-3 py-2 font-mono bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                          className="w-full px-3 py-2 font-mono bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                         />
                         <div className="flex items-center justify-between">
                           <span className="text-emerald-700 dark:text-emerald-400 font-medium">
@@ -2269,7 +2277,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                           <motion.button
                             whileTap={{ scale: 0.97 }}
                             type="submit"
-                            className="px-4 py-1.5 font-medium text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded-md cursor-pointer"
+                            className="px-4 py-1.5 font-medium text-white bg-gradient-to-br from-brand-700 to-brand-600 shadow-sm shadow-brand-950/20 rounded-md cursor-pointer"
                           >
                             Save My Info
                           </motion.button>
@@ -2281,11 +2289,11 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
               </div>
 
               {/* OPTIONAL DETAILED REQUEST FORM */}
-              <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg overflow-hidden">
+              <div className="border border-slate-200/80 dark:border-white/[0.07] bg-white dark:bg-slate-900/80 shadow-card rounded-lg overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setShowFullForm((v) => !v)}
-                  className="w-full px-5 py-3.5 flex items-center justify-between text-xs font-semibold text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer"
+                  className="w-full px-5 py-3.5 flex items-center justify-between text-xs font-semibold text-slate-900 dark:text-slate-100 hover:bg-slate-50/80 dark:hover:bg-white/[0.05]/50 cursor-pointer"
                 >
                   <span>Or fill out details before sending</span>
                   {showFullForm ? (
@@ -2341,14 +2349,14 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                               value={address}
                               onChange={(e) => setAddress(e.target.value)}
                               placeholder={`Street address / apartment${!coords ? ' *' : ''}`}
-                              className="px-3 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                              className="px-3 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                             />
                             <input
                               type="text"
                               value={landmark}
                               onChange={(e) => setLandmark(e.target.value)}
                               placeholder="Landmark or gate code (optional)"
-                              className="px-3 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                              className="px-3 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                             />
                           </div>
                         </div>
@@ -2363,8 +2371,8 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                                 onClick={() => setChiefComplaint(item)}
                                 className={`px-2.5 py-1 text-xs rounded-md border cursor-pointer ${
                                   chiefComplaint === item
-                                    ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 border-slate-900 dark:border-slate-100 font-medium'
-                                    : 'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800'
+                                    ? 'bg-gradient-to-br from-brand-700 to-brand-600 text-white shadow-sm shadow-brand-950/20 border-slate-900 dark:border-slate-100 font-medium'
+                                    : 'bg-slate-50/70 dark:bg-white/[0.03] text-slate-700 dark:text-slate-300 border-slate-200/70 dark:border-white/[0.06]'
                                 }`}
                               >
                                 {item}
@@ -2377,7 +2385,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                             value={chiefComplaint}
                             onChange={(e) => setChiefComplaint(e.target.value)}
                             placeholder="What happened? *"
-                            className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                            className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                           />
                           <div className="grid grid-cols-3 gap-2">
                             <select
@@ -2385,7 +2393,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                               onChange={(e) =>
                                 setConsciousness(e.target.value as ConsciousnessLevel)
                               }
-                              className="px-2 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                              className="px-2 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                             >
                               <option value="Alert">Awake</option>
                               <option value="Verbal">Drowsy</option>
@@ -2395,7 +2403,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                             <select
                               value={breathing}
                               onChange={(e) => setBreathing(e.target.value as BreathingStatus)}
-                              className="px-2 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                              className="px-2 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                             >
                               <option value="Normal">Breathing OK</option>
                               <option value="Labored">Trouble breathing</option>
@@ -2405,7 +2413,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                             <select
                               value={bleeding}
                               onChange={(e) => setBleeding(e.target.value as BleedingStatus)}
-                              className="px-2 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                              className="px-2 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                             >
                               <option value="None">No bleeding</option>
                               <option value="Controlled">Mild bleeding</option>
@@ -2422,7 +2430,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                             value={callerName}
                             onChange={(e) => setCallerName(e.target.value)}
                             placeholder="Your Name *"
-                            className="px-3 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                            className="px-3 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                           />
                           <div className="relative">
                             <Phone className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -2432,7 +2440,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                               value={callerPhone}
                               onChange={(e) => setCallerPhone(e.target.value)}
                               placeholder="Phone Number *"
-                              className="w-full pl-8 pr-3 py-2 text-xs font-mono bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                              className="w-full pl-8 pr-3 py-2 text-xs font-mono bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                             />
                           </div>
                         </div>
@@ -2441,7 +2449,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
                           whileTap={{ scale: 0.98 }}
                           type="submit"
                           disabled={submitting}
-                          className="w-full py-3 text-xs font-semibold text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded-md hover:bg-slate-800 dark:hover:bg-white cursor-pointer"
+                          className="w-full py-3 text-xs font-semibold text-white bg-gradient-to-br from-brand-700 to-brand-600 shadow-sm shadow-brand-950/20 rounded-md hover:from-brand-600 hover:to-brand-500 cursor-pointer"
                         >
                           {submitting ? 'Sending Request...' : 'Send Detailed Request'}
                         </motion.button>
@@ -2460,7 +2468,7 @@ export const PatientPortal: React.FC<PatientPortalProps> = ({
           <button
             type="button"
             onClick={onOpenDispatcher}
-            className="text-[11px] text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 underline cursor-pointer"
+            className="text-[12px] text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 underline cursor-pointer"
           >
             Dispatch Staff Console
           </button>

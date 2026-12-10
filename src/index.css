@@ -2,23 +2,146 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: "Public Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Clinical teal brand palette */
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-200: #99f6e4;
+  --color-brand-300: #5eead4;
+  --color-brand-400: #2dd4bf;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-brand-900: #134e4a;
+  --color-brand-950: #042f2e;
+
+  /* Deep ink navy used by the console chrome */
+  --color-ink-800: #10203a;
+  --color-ink-900: #0a1628;
+  --color-ink-950: #060d19;
+
+  /* Cooler canvas tones */
+  --color-slate-50: #f5f7fb;
+  --color-slate-950: #070d19;
+
+  /* More generous, modern radii */
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+
+  /* Slightly larger type scale for legibility */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.375rem;
+
+  /* Layered, low-contrast elevation */
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 18px 40px -28px rgb(15 23 42 / 0.28);
+  --shadow-float: 0 2px 4px 0 rgb(15 23 42 / 0.05), 0 24px 60px -24px rgb(15 23 42 / 0.35);
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-optical-sizing: auto;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  h1, h2, h3, h4, .font-display {
+  body {
+    background-color: var(--color-slate-50);
+    color: var(--color-slate-900);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .dark body {
+    background-color: var(--color-slate-950);
+    color: var(--color-slate-100);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
     font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-600);
+    color: white;
   }
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Consistent, accessible focus treatment across the app */
+  :where(button, a, summary, [role="button"]):focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+
+  :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus {
+    outline: none;
+    border-color: var(--color-brand-500);
+    box-shadow: 0 0 0 4px rgb(20 184 166 / 0.12);
+  }
+
+  :where(input, textarea)::placeholder {
+    color: var(--color-slate-400);
+  }
+
+  .dark :where(input, textarea)::placeholder {
+    color: var(--color-slate-500);
+  }
+
+  :where(button, a, summary) {
+    transition-property: color, background-color, border-color, box-shadow, opacity, filter;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-brand-600);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(148 163 184 / 0.4) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgb(148 163 184 / 0.4);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(100 116 139 / 0.55);
+    background-clip: content-box;
   }
 
   /* Prevent Tailwind img preflight from breaking Leaflet map tiles */
@@ -28,5 +151,129 @@
   .leaflet-marker-shadow {
     max-width: none !important;
     max-height: none !important;
+  }
+}
+
+@layer components {
+  /* Soft ambient canvas behind the workspaces */
+  .app-canvas {
+    background-color: var(--color-slate-50);
+    background-image:
+      radial-gradient(1100px 620px at 88% -12%, rgb(20 184 166 / 0.09), transparent 62%),
+      radial-gradient(900px 520px at -8% 18%, rgb(59 130 246 / 0.06), transparent 58%),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.5), transparent 280px);
+  }
+
+  .dark .app-canvas {
+    background-color: var(--color-slate-950);
+    background-image:
+      radial-gradient(1100px 620px at 88% -12%, rgb(20 184 166 / 0.1), transparent 62%),
+      radial-gradient(900px 520px at -8% 18%, rgb(37 99 235 / 0.08), transparent 58%);
+  }
+
+  /* Dark console rail */
+  .sidebar-shell {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgb(13 148 136 / 0.18), transparent 55%),
+      linear-gradient(180deg, var(--color-ink-900) 0%, var(--color-ink-950) 100%);
+  }
+
+  .sidebar-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.07) 1px, transparent 0);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(to bottom, black, transparent 72%);
+    pointer-events: none;
+  }
+
+  .surface-card {
+    border: 1px solid color-mix(in oklab, var(--color-slate-200) 78%, transparent);
+    background-color: rgb(255 255 255 / 0.92);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(6px);
+  }
+
+  .dark .surface-card {
+    border-color: rgb(255 255 255 / 0.07);
+    background-color: color-mix(in oklab, var(--color-slate-900) 78%, transparent);
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .live-dot {
+    position: relative;
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-emerald-400);
+  }
+
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 9999px;
+    border: 1px solid var(--color-emerald-400);
+    animation: live-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  @keyframes live-ping {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.8;
+    }
+    80%,
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  /* Keep Leaflet controls in step with the new design language */
+  .leaflet-control-zoom a {
+    color: var(--color-slate-700) !important;
+    font-family: var(--font-sans) !important;
+  }
+
+  /* Dark mode map: invert the raster tiles without touching markers or vectors */
+  .dark .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.72) contrast(0.92) saturate(0.55);
+  }
+
+  .dark .leaflet-container {
+    background: var(--color-slate-950);
+  }
+
+  .dark .leaflet-control-attribution {
+    background: rgb(2 6 23 / 0.72) !important;
+    color: rgb(148 163 184 / 0.8) !important;
+  }
+
+  .dark .leaflet-control-attribution a {
+    color: var(--color-brand-300) !important;
+  }
+
+  .dark .leaflet-control-zoom a {
+    background-color: var(--color-slate-900) !important;
+    color: var(--color-slate-200) !important;
+    border-color: rgb(255 255 255 / 0.08) !important;
+  }
+
+  .leaflet-popup-content-wrapper,
+  .leaflet-popup-tip {
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-float) !important;
   }
 }

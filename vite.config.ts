@@ -7,6 +7,13 @@ import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
   return {
+    // Tailwind is handled by @tailwindcss/vite. Do not inherit any PostCSS
+    // config from parent directories (e.g. a global postcss.config.mjs).
+    css: {
+      postcss: {
+        plugins: [],
+      },
+    },
     plugins: [
       react(),
       tailwindcss(),
@@ -15,11 +22,11 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
         manifest: {
           id: '/',
-          name: 'Emergency Ambulance Dispatch',
-          short_name: 'Ambulance',
+          name: 'FastMed — Emergency Ambulance Dispatch',
+          short_name: 'FastMed',
           description: 'Request an ambulance with 1-tap SOS, offline queueing, and live dispatch tracking.',
-          theme_color: '#B91C1C',
-          background_color: '#F8FAFC',
+          theme_color: '#0A1628',
+          background_color: '#F5F7FB',
           display: 'standalone',
           start_url: '/',
           scope: '/',

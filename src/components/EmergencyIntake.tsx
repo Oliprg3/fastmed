@@ -217,7 +217,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
       className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start"
     >
       {/* Left Column: Simple Call Intake Form */}
-      <div className="xl:col-span-7 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg divide-y divide-slate-200 dark:divide-slate-800">
+      <div className="xl:col-span-7 border border-slate-200/80 dark:border-white/[0.07] bg-white dark:bg-slate-900/80 shadow-card rounded-lg divide-y divide-slate-200/70 dark:divide-white/[0.06]">
         <div className="p-5">
           <h2 className="text-base font-display font-semibold text-slate-900 dark:text-slate-100">
             Log an Emergency Call
@@ -242,7 +242,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
                 value={callerName}
                 onChange={(e) => setCallerName(e.target.value)}
                 placeholder="Full name"
-                className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
               />
             </div>
             <div>
@@ -254,7 +254,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
                 value={callerPhone}
                 onChange={(e) => setCallerPhone(e.target.value)}
                 placeholder="Callback phone"
-                className="w-full px-3 py-2 text-xs font-mono bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                className="w-full px-3 py-2 text-xs font-mono bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
               />
             </div>
             <div>
@@ -264,7 +264,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
               <select
                 value={callerRelation}
                 onChange={(e) => setCallerRelation(e.target.value as CallerRelation)}
-                className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
               >
                 <option value="Bystander">Bystander</option>
                 <option value="Patient">Patient themselves</option>
@@ -284,7 +284,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
             </div>
             <div className="flex items-center gap-2">
               {pinnedCoords && (
-                <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                <span className="text-[12px] font-mono text-slate-500 dark:text-slate-400">
                   Pin: {formatGpsCoords(pinnedCoords)}{' '}
                   <button
                     type="button"
@@ -298,7 +298,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
               <button
                 type="button"
                 onClick={() => onRequestDeviceLocation((c) => setPinnedCoords(c))}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100/80 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-slate-700 rounded cursor-pointer"
               >
                 <Crosshair className="w-3.5 h-3.5" />
                 Use My Location
@@ -317,7 +317,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="e.g., 42 Oak Street, Apt 3B"
-                className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
               />
             </div>
             <div>
@@ -329,7 +329,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
                 value={sector}
                 onChange={(e) => setSector(e.target.value)}
                 placeholder="Area or district name"
-                className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
               />
             </div>
           </div>
@@ -343,7 +343,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
               value={landmark}
               onChange={(e) => setLandmark(e.target.value)}
               placeholder="e.g., Next to the red pharmacy, back entrance"
-              className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+              className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
             />
           </div>
         </div>
@@ -364,7 +364,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
               value={chiefComplaint}
               onChange={(e) => setChiefComplaint(e.target.value)}
               placeholder="e.g., Chest pain, fall from ladder, trouble breathing"
-              className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+              className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
             />
           </div>
 
@@ -397,14 +397,14 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
                   key={lvl}
                   type="button"
                   onClick={() => setPriority(lvl)}
-                  className={`py-2 px-2 text-xs font-medium rounded-md border transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`py-2.5 px-2 text-xs font-semibold rounded-xl border transition-all cursor-pointer whitespace-nowrap ${
                     priority === lvl
                       ? lvl === 'P1'
-                        ? 'bg-red-700 text-white border-red-700'
+                        ? 'bg-gradient-to-br from-red-600 to-red-700 text-white border-red-600/70 shadow-md shadow-red-950/25'
                         : lvl === 'P2'
-                        ? 'bg-amber-600 text-white border-amber-600'
-                        : 'bg-blue-700 text-white border-blue-700'
-                      : 'bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
+                        ? 'bg-gradient-to-br from-amber-500 to-amber-600 text-white border-amber-500/70 shadow-md shadow-amber-950/25'
+                        : 'bg-gradient-to-br from-sky-600 to-blue-700 text-white border-blue-600/70 shadow-md shadow-blue-950/25'
+                      : 'bg-white dark:bg-slate-950/60 text-slate-600 dark:text-slate-300 border-slate-200/80 dark:border-white/10 hover:border-slate-300 hover:bg-slate-50/80 dark:hover:bg-white/[0.05]'
                   }`}
                 >
                   {getPriorityLabel(lvl)}
@@ -421,7 +421,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
               <select
                 value={consciousness}
                 onChange={(e) => setConsciousness(e.target.value as ConsciousnessLevel)}
-                className="w-full px-2.5 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                className="w-full px-2.5 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
               >
                 <option value="Unknown">Not checked</option>
                 <option value="Alert">Awake &amp; talking</option>
@@ -437,7 +437,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
               <select
                 value={breathing}
                 onChange={(e) => setBreathing(e.target.value as BreathingStatus)}
-                className="w-full px-2.5 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                className="w-full px-2.5 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
               >
                 <option value="Unknown">Not checked</option>
                 <option value="Normal">Normal</option>
@@ -452,7 +452,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
               <select
                 value={bleeding}
                 onChange={(e) => setBleeding(e.target.value as BleedingStatus)}
-                className="w-full px-2.5 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                className="w-full px-2.5 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
               >
                 <option value="Unknown">Not checked</option>
                 <option value="None">None</option>
@@ -469,7 +469,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
                 value={patientAge}
                 onChange={(e) => setPatientAge(e.target.value)}
                 placeholder="e.g., 45"
-                className="w-full px-2.5 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                className="w-full px-2.5 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
               />
             </div>
           </div>
@@ -484,20 +484,24 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
                   <button
                     type="button"
                     onClick={() => setDestinationFacilityId(autoAssignPlan.facility!.id)}
-                    className="text-[11px] font-medium text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                    className="whitespace-nowrap text-[12px] font-medium text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
                   >
-                    Use Nearest: {autoAssignPlan.facility.name} ({autoAssignPlan.facilityDistanceKm} km)
+                    Use nearest{autoAssignPlan.facilityDistanceKm !== null ? ` · ${autoAssignPlan.facilityDistanceKm} km` : ''}
                   </button>
                 )}
               </div>
               <select
                 value={destinationFacilityId}
                 onChange={(e) => setDestinationFacilityId(e.target.value)}
-                className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
               >
                 <option value="">
                   {autoAssignPlan.facility
-                    ? `Auto: Nearest Hospital (${autoAssignPlan.facility.name} · ${autoAssignPlan.facilityDistanceKm} km)`
+                    ? `Auto: Nearest Hospital (${autoAssignPlan.facility.name}${
+                        autoAssignPlan.facilityDistanceKm !== null
+                          ? ` · ${autoAssignPlan.facilityDistanceKm} km`
+                          : ''
+                      })`
                     : 'Choose later'}
                 </option>
                 {facilities.map((fac) => {
@@ -520,7 +524,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
                 value={clinicalNotes}
                 onChange={(e) => setClinicalNotes(e.target.value)}
                 placeholder="Anything else the crew should know..."
-                className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
               />
             </div>
           </div>
@@ -554,7 +558,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
                     <select
                       value={protocolId}
                       onChange={(e) => handleProtocolChange(e.target.value)}
-                      className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-md"
+                      className="w-full px-3 py-2 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-md"
                     >
                       <option value="">None selected</option>
                       {protocols.map((prot) => (
@@ -567,7 +571,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
                 )}
 
                 <div>
-                  <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1.5">
+                  <div className="text-[12px] font-medium text-slate-500 dark:text-slate-400 mb-1.5">
                     Vital Signs (if known)
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -581,7 +585,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
                       ] as const
                     ).map((f) => (
                       <div key={f.key}>
-                        <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                        <label className="block text-[12px] text-slate-500 dark:text-slate-400 mb-1">
                           {f.label}
                         </label>
                         <input
@@ -589,7 +593,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
                           value={vitals[f.key]}
                           onChange={(e) => setVitals((v) => ({ ...v, [f.key]: e.target.value }))}
                           placeholder={f.ph}
-                          className="w-full px-2 py-1.5 text-xs font-mono bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded"
+                          className="w-full px-2 py-1.5 text-xs font-mono bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded"
                         />
                       </div>
                     ))}
@@ -602,21 +606,21 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
                     value={sample.allergies}
                     onChange={(e) => setSample((s) => ({ ...s, allergies: e.target.value }))}
                     placeholder="Allergies"
-                    className="px-2.5 py-1.5 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded"
+                    className="px-2.5 py-1.5 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded"
                   />
                   <input
                     type="text"
                     value={sample.medications}
                     onChange={(e) => setSample((s) => ({ ...s, medications: e.target.value }))}
                     placeholder="Medications"
-                    className="px-2.5 py-1.5 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded"
+                    className="px-2.5 py-1.5 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded"
                   />
                   <input
                     type="text"
                     value={sample.pastHistory}
                     onChange={(e) => setSample((s) => ({ ...s, pastHistory: e.target.value }))}
                     placeholder="Medical conditions"
-                    className="px-2.5 py-1.5 text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded"
+                    className="px-2.5 py-1.5 text-xs bg-white dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded"
                   />
                 </div>
 
@@ -667,7 +671,9 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
               <span>
                 Nearest ready ambulance: <strong className="font-semibold text-slate-900 dark:text-slate-100">{autoAssignPlan.unit.callsign}</strong> ({getUnitTypeLabel(autoAssignPlan.unit.type)}{autoAssignPlan.unitDistanceKm !== null ? ` · ${autoAssignPlan.unitDistanceKm} km away` : ''})
                 {autoAssignPlan.facility && (
-                  <> → Nearest hospital: <strong className="font-semibold text-slate-900 dark:text-slate-100">{autoAssignPlan.facility.name}</strong> ({autoAssignPlan.facilityDistanceKm} km)</>
+                  <> → Nearest hospital: <strong className="font-semibold text-slate-900 dark:text-slate-100">{autoAssignPlan.facility.name}</strong>
+                    {autoAssignPlan.facilityDistanceKm !== null ? ` (${autoAssignPlan.facilityDistanceKm} km)` : ''}
+                  </>
                 )}
               </span>
             ) : (
@@ -677,7 +683,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="submit"
-              className="px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded-md hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Save Call Only
             </button>
@@ -685,7 +691,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
               <button
                 type="button"
                 onClick={() => submitForm(autoAssignPlan.unit!.id, destinationFacilityId || autoAssignPlan.facility?.id)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-slate-900 dark:bg-slate-100 dark:text-slate-900 rounded-md hover:bg-slate-800 dark:hover:bg-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-gradient-to-br from-brand-700 to-brand-600 shadow-sm shadow-brand-950/20 rounded-md hover:from-brand-600 hover:to-brand-500 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Zap className="w-3.5 h-3.5" />
                 <span>
@@ -711,7 +717,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
         />
 
         {selectedProtocol && (
-          <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg p-5 space-y-3">
+          <div className="border border-slate-200/80 dark:border-white/[0.07] bg-white dark:bg-slate-900/80 shadow-card rounded-lg p-5 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-slate-900 dark:text-slate-100">
                 {selectedProtocol.title} — Caller Instructions
@@ -744,7 +750,7 @@ export const EmergencyIntake: React.FC<EmergencyIntakeProps> = ({
           </div>
         )}
 
-        <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg p-5">
+        <div className="border border-slate-200/80 dark:border-white/[0.07] bg-white dark:bg-slate-900/80 shadow-card rounded-lg p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-900 dark:text-slate-100">
               Quick Check
